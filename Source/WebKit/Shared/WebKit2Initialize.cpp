@@ -43,7 +43,6 @@ void InitializeWebKit2()
 {
     JSC::initialize();
     WTF::initializeMainThread();
-    WebCore::initializeCommonAtomStrings();
 
     WTF::RefCountDebuggerBase::enableThreadingChecksGlobally();
 

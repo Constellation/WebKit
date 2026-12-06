@@ -41,6 +41,7 @@
 #include "TypedElementDescendantIteratorInlines.h"
 #include <JavaScriptCore/JSCJSValueInlines.h>
 #include <wtf/text/AtomString.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -103,8 +104,6 @@ static void enqueueUpgradeInDocument(Document& document, JSCustomElementInterfac
 
 RefPtr<DeferredPromise> CustomElementRegistry::addElementDefinition(Ref<JSCustomElementInterface>&& elementInterface)
 {
-    static MainThreadNeverDestroyed<const AtomString> extendsLi("extends-li"_s);
-
     AtomString localName = elementInterface->name().localName();
     ASSERT(!m_nameMap.contains(localName));
     m_nameMap.add(localName, elementInterface.copyRef());
@@ -118,7 +117,7 @@ RefPtr<DeferredPromise> CustomElementRegistry::addElementDefinition(Ref<JSCustom
 
     if (RefPtr document = this->document()) { // Global custom element registry
         // ungap/@custom-elements detection for quirk (rdar://problem/111008826).
-        if (localName == extendsLi.get())
+        if (localName == WTF::AtomStrings::extendsLiAtom())
             document->quirks().setNeedsConfigurableIndexedPropertiesQuirk();
         enqueueUpgradeInDocument(*document, elementInterface.get(), *this);
     }

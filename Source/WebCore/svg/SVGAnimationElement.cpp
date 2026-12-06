@@ -45,6 +45,7 @@
 #include <wtf/NeverDestroyed.h>
 #include <wtf/RobinHoodHashSet.h>
 #include <wtf/TZoneMallocInlines.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/StringParsingBuffer.h>
 #include <wtf/text/StringView.h>
 
@@ -285,17 +286,13 @@ void SVGAnimationElement::updateAnimationMode()
 
 void SVGAnimationElement::setCalcMode(const AtomString& calcMode)
 {
-    static MainThreadNeverDestroyed<const AtomString> discrete("discrete"_s);
-    static MainThreadNeverDestroyed<const AtomString> linear("linear"_s);
-    static MainThreadNeverDestroyed<const AtomString> paced("paced"_s);
-    static MainThreadNeverDestroyed<const AtomString> spline("spline"_s);
-    if (calcMode == discrete)
+    if (calcMode == WTF::AtomStrings::discreteAtom())
         setCalcMode(CalcMode::Discrete);
-    else if (calcMode == linear)
+    else if (calcMode == WTF::AtomStrings::linearAtom())
         setCalcMode(CalcMode::Linear);
-    else if (calcMode == paced)
+    else if (calcMode == WTF::AtomStrings::pacedAtom())
         setCalcMode(CalcMode::Paced);
-    else if (calcMode == spline)
+    else if (calcMode == WTF::AtomStrings::splineAtom())
         setCalcMode(CalcMode::Spline);
     else
         setCalcMode(hasTagName(SVGNames::animateMotionTag) ? CalcMode::Paced : CalcMode::Linear);
@@ -303,11 +300,9 @@ void SVGAnimationElement::setCalcMode(const AtomString& calcMode)
 
 void SVGAnimationElement::setAttributeType(const AtomString& attributeType)
 {
-    static MainThreadNeverDestroyed<const AtomString> css("CSS"_s);
-    static MainThreadNeverDestroyed<const AtomString> xml("XML"_s);
-    if (attributeType == css)
+    if (attributeType == WTF::AtomStrings::CSSAtom())
         m_attributeType = AttributeType::CSS;
-    else if (attributeType == xml)
+    else if (attributeType == WTF::AtomStrings::XMLAtom())
         m_attributeType = AttributeType::XML;
     else
         m_attributeType = AttributeType::Auto;
@@ -328,22 +323,16 @@ String SVGAnimationElement::fromValue() const
     return attributeWithoutSynchronization(SVGNames::fromAttr);
 }
 
-static const AtomString& sumAtom()
-{
-    static MainThreadNeverDestroyed<const AtomString> sum("sum"_s);
-    return sum;
-}
-
 bool SVGAnimationElement::isAdditive() const
 {
     const AtomString& value = attributeWithoutSynchronization(SVGNames::additiveAttr);
-    return value == sumAtom() || animationMode() == AnimationMode::By;
+    return value == WTF::AtomStrings::sumAtom() || animationMode() == AnimationMode::By;
 }
 
 bool SVGAnimationElement::isAccumulated() const
 {
     const AtomString& value = attributeWithoutSynchronization(SVGNames::accumulateAttr);
-    return value == sumAtom() && animationMode() != AnimationMode::To;
+    return value == WTF::AtomStrings::sumAtom() && animationMode() != AnimationMode::To;
 }
 
 bool SVGAnimationElement::isTargetAttributeCSSProperty(SVGElement* targetElement, const QualifiedName& attributeName)

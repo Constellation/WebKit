@@ -427,6 +427,7 @@ public:
         //       Additionally, StringImpl::setHash() asserts !isStatic().
 
         explicit constexpr StaticStringImpl(ASCIILiteral, StringKind = StringNormal);
+        explicit constexpr StaticStringImpl(ASCIILiteral, unsigned precomputedHash, StringKind);
         template<unsigned characterCount> explicit constexpr StaticStringImpl(const char16_t (&characters)[characterCount], StringKind = StringNormal);
         operator StringImpl&();
         operator const StringImpl&() const;
@@ -1368,6 +1369,12 @@ inline void StringImpl::assertHashIsCorrect() const
 constexpr StringImpl::StaticStringImpl::StaticStringImpl(ASCIILiteral literal, StringKind stringKind)
     : StringImplShape(s_refCountFlagIsStaticString, literal,
         s_hashFlag8BitBuffer | s_hashFlagDidReportCost | stringKind | BufferInternal | (StringHasher::computeLiteralHashAndMaskTop8Bits(literal) << s_flagCount), ConstructWithConstExpr)
+{
+}
+
+constexpr StringImpl::StaticStringImpl::StaticStringImpl(ASCIILiteral literal, unsigned precomputedHash, StringKind stringKind)
+    : StringImplShape(s_refCountFlagIsStaticString, literal,
+        s_hashFlag8BitBuffer | s_hashFlagDidReportCost | stringKind | BufferInternal | (precomputedHash << s_flagCount), ConstructWithConstExpr)
 {
 }
 

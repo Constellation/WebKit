@@ -239,13 +239,12 @@ endfunction()
 
 macro(GENERATE_FONT_NAMES _infile)
     set(NAMES_GENERATOR ${WEBCORE_DIR}/dom/make_names.pl)
-    set(_arguments  --fonts ${_infile})
+    set(_arguments  --fonts ${_infile} --atom-strings ${WTF_ATOM_STRINGS_MAP})
     set(_outputfiles ${WebCore_DERIVED_SOURCES_DIR}/WebKitFontFamilyNames.cpp ${WebCore_DERIVED_SOURCES_DIR}/WebKitFontFamilyNames.h)
 
     add_custom_command(
         OUTPUT  ${_outputfiles}
-        MAIN_DEPENDENCY ${_infile}
-        DEPENDS ${NAMES_GENERATOR} ${SCRIPTS_BINDINGS}
+        DEPENDS ${NAMES_GENERATOR} ${SCRIPTS_BINDINGS} WTF_CopyPreferences ${_infile} WTF_GenerateAtomStrings ${WTF_ATOM_STRINGS_MAP}
         COMMAND ${PERL_EXECUTABLE} ${NAMES_GENERATOR} --outputDir ${WebCore_DERIVED_SOURCES_DIR} ${_arguments}
         VERBATIM)
 endmacro()
@@ -270,8 +269,7 @@ macro(GENERATE_EVENT_NAMES _infile)
 
     add_custom_command(
         OUTPUT  ${_outputfiles}
-        MAIN_DEPENDENCY ${_infile}
-        DEPENDS ${NAMES_GENERATOR} ${SCRIPTS_BINDINGS}
+        DEPENDS ${NAMES_GENERATOR} ${SCRIPTS_BINDINGS} WTF_CopyPreferences ${_infile}
         WORKING_DIRECTORY ${WebCore_DERIVED_SOURCES_DIR}
         COMMAND ${PYTHON_EXECUTABLE} ${NAMES_GENERATOR} --event-names ${_infile}
         VERBATIM)
@@ -294,8 +292,8 @@ function(GENERATE_DOM_NAMES _namespace _attrs)
 
     add_custom_command(
         OUTPUT  ${_outputfiles}
-        DEPENDS ${NAMES_GENERATOR} ${SCRIPTS_BINDINGS} ${_attrs} ${_elements}
-        COMMAND ${PERL_EXECUTABLE} ${NAMES_GENERATOR} --outputDir ${WebCore_DERIVED_SOURCES_DIR} ${_arguments} ${_additionArguments}
+        DEPENDS ${NAMES_GENERATOR} ${SCRIPTS_BINDINGS} WTF_CopyPreferences ${_attrs} ${_elements} WTF_GenerateAtomStrings ${WTF_ATOM_STRINGS_MAP}
+        COMMAND ${PERL_EXECUTABLE} ${NAMES_GENERATOR} --outputDir ${WebCore_DERIVED_SOURCES_DIR} --atom-strings ${WTF_ATOM_STRINGS_MAP} ${_arguments} ${_additionArguments}
         VERBATIM)
 endfunction()
 
@@ -303,7 +301,7 @@ endfunction()
 function(GENERATE_DOM_NAME_ENUM _enum)
     add_custom_command(
         OUTPUT ${WebCore_DERIVED_SOURCES_DIR}/${_enum}.cpp ${WebCore_DERIVED_SOURCES_DIR}/${_enum}.h
-        DEPENDS ${WEBCORE_DIR}/html/HTMLTagNames.in ${WEBCORE_DIR}/svg/svgtags.in ${WEBCORE_DIR}/mathml/mathtags.in ${WEBCORE_DIR}/html/HTMLAttributeNames.in ${WEBCORE_DIR}/mathml/mathattrs.in ${WEBCORE_DIR}/svg/svgattrs.in ${WEBCORE_DIR}/svg/xlinkattrs.in ${WEBCORE_DIR}/xml/xmlattrs.in ${WEBCORE_DIR}/xml/xmlnsattrs.in ${WEBCORE_DIR}/dom/make_names.pl  ${SCRIPTS_BINDINGS}
-        COMMAND ${PERL_EXECUTABLE} ${WEBCORE_DIR}/dom/make_names.pl --outputDir ${WebCore_DERIVED_SOURCES_DIR} --enum ${_enum} --elements ${WEBCORE_DIR}/html/HTMLTagNames.in --elements ${WEBCORE_DIR}/svg/svgtags.in --elements ${WEBCORE_DIR}/mathml/mathtags.in --attrs ${WEBCORE_DIR}/html/HTMLAttributeNames.in --attrs ${WEBCORE_DIR}/mathml/mathattrs.in --attrs ${WEBCORE_DIR}/svg/svgattrs.in --attrs ${WEBCORE_DIR}/svg/xlinkattrs.in --attrs ${WEBCORE_DIR}/xml/xmlattrs.in --attrs ${WEBCORE_DIR}/xml/xmlnsattrs.in
+        DEPENDS WTF_CopyPreferences ${WTF_DOM_NAMES_DIR}/HTMLTagNames.in ${WTF_DOM_NAMES_DIR}/svgtags.in ${WTF_DOM_NAMES_DIR}/mathtags.in ${WTF_DOM_NAMES_DIR}/HTMLAttributeNames.in ${WTF_DOM_NAMES_DIR}/mathattrs.in ${WTF_DOM_NAMES_DIR}/svgattrs.in ${WTF_DOM_NAMES_DIR}/xlinkattrs.in ${WTF_DOM_NAMES_DIR}/xmlattrs.in ${WTF_DOM_NAMES_DIR}/xmlnsattrs.in ${WEBCORE_DIR}/dom/make_names.pl ${SCRIPTS_BINDINGS} WTF_GenerateAtomStrings ${WTF_ATOM_STRINGS_MAP}
+        COMMAND ${PERL_EXECUTABLE} ${WEBCORE_DIR}/dom/make_names.pl --outputDir ${WebCore_DERIVED_SOURCES_DIR} --atom-strings ${WTF_ATOM_STRINGS_MAP} --enum ${_enum} --elements ${WTF_DOM_NAMES_DIR}/HTMLTagNames.in --elements ${WTF_DOM_NAMES_DIR}/svgtags.in --elements ${WTF_DOM_NAMES_DIR}/mathtags.in --attrs ${WTF_DOM_NAMES_DIR}/HTMLAttributeNames.in --attrs ${WTF_DOM_NAMES_DIR}/mathattrs.in --attrs ${WTF_DOM_NAMES_DIR}/svgattrs.in --attrs ${WTF_DOM_NAMES_DIR}/xlinkattrs.in --attrs ${WTF_DOM_NAMES_DIR}/xmlattrs.in --attrs ${WTF_DOM_NAMES_DIR}/xmlnsattrs.in
         VERBATIM)
 endfunction()

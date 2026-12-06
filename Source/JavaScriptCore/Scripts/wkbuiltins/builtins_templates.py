@@ -119,18 +119,19 @@ ${macroPrefix}_FOREACH_BUILTIN_CODE(DEFINE_BUILTIN_GENERATOR)
 
     SeparateWebCoreImplementationStaticMacros = (
         """
-${objectName}BuiltinsWrapper::Names::Names() = default;
+#define DEFINE_BUILTIN_PRIVATE_NAME(name) static constinit SymbolImpl::StaticSymbolImpl s_${objectNameLC}##name##PrivateName { #name, SymbolImpl::s_flagIsPrivate };
+${macroPrefix}_FOREACH_${objectMacro}_BUILTIN_FUNCTION_NAME(DEFINE_BUILTIN_PRIVATE_NAME)
+#undef DEFINE_BUILTIN_PRIVATE_NAME
 
-const ${objectName}BuiltinsWrapper::Names& ${objectName}BuiltinsWrapper::names()
-{
-    static NeverDestroyed<Names> names;
-    return names;
-}
+#define BUILTIN_PRIVATE_NAME_IDENTIFIER(name) { &s_${objectNameLC}##name##PrivateName },
+constinit const std::array<JSC::StaticSymbolIdentifier, static_cast<unsigned>(${objectName}BuiltinsWrapper::PrivateNameIndex::Count)> ${objectName}BuiltinsWrapper::s_privateNameIdentifiers { {
+    ${macroPrefix}_FOREACH_${objectMacro}_BUILTIN_FUNCTION_NAME(BUILTIN_PRIVATE_NAME_IDENTIFIER)
+} };
+#undef BUILTIN_PRIVATE_NAME_IDENTIFIER
 
 void ${objectName}BuiltinsWrapper::exportNames(const JSC::BuiltinNames& builtinNames, JSC::BuiltinNames::PrivateNameSet& externalPrivateNameSet)
 {
-    auto& names = ${objectName}BuiltinsWrapper::names();
-#define EXPORT_FUNCTION_NAME(name) builtinNames.appendExternalName(externalPrivateNameSet, names.name##PublicName(), names.name##PrivateName());
+#define EXPORT_FUNCTION_NAME(name) builtinNames.appendExternalName(externalPrivateNameSet, name##PublicName(), name##PrivateName());
     ${macroPrefix}_FOREACH_${objectMacro}_BUILTIN_FUNCTION_NAME(EXPORT_FUNCTION_NAME)
 #undef EXPORT_FUNCTION_NAME
 }
@@ -148,19 +149,13 @@ ${macroPrefix}_FOREACH_${objectMacro}_BUILTIN_CODE(DEFINE_BUILTIN_GENERATOR)
     SeparateHeaderWrapperBoilerplate = (
     """class ${objectName}BuiltinsWrapper : private JSC::WeakHandleOwner {
 public:
-    class Names {
-        WTF_MAKE_NONCOPYABLE(Names);
-    public:
-        ${macroPrefix}_FOREACH_${objectMacro}_BUILTIN_FUNCTION_NAME(DECLARE_BUILTIN_IDENTIFIER_ACCESSOR)
-
-    private:
-        friend class WTF::NeverDestroyed<Names>;
-        Names();
-
-        ${macroPrefix}_FOREACH_${objectMacro}_BUILTIN_FUNCTION_NAME(DECLARE_BUILTIN_NAMES)
+    enum class PrivateNameIndex : unsigned {
+#define DECLARE_BUILTIN_PRIVATE_NAME_INDEX(name) name##Index,
+        ${macroPrefix}_FOREACH_${objectMacro}_BUILTIN_FUNCTION_NAME(DECLARE_BUILTIN_PRIVATE_NAME_INDEX)
+#undef DECLARE_BUILTIN_PRIVATE_NAME_INDEX
+        Count
     };
 
-    static const Names& names();
     static void exportNames(const JSC::BuiltinNames&, JSC::BuiltinNames::PrivateNameSet&);
 
     explicit ${objectName}BuiltinsWrapper(JSC::VM& vm)
@@ -177,13 +172,15 @@ public:
     ${macroPrefix}_FOREACH_${objectMacro}_BUILTIN_CODE(EXPOSE_BUILTIN_EXECUTABLES)
 #undef EXPOSE_BUILTIN_EXECUTABLES
 
-#define FORWARD_BUILTIN_IDENTIFIER_ACCESSOR(name) \\
-    const JSC::Identifier& name##PublicName() const { return names().name##PublicName(); } \\
-    const JSC::Identifier& name##PrivateName() const { return names().name##PrivateName(); }
-    ${macroPrefix}_FOREACH_${objectMacro}_BUILTIN_FUNCTION_NAME(FORWARD_BUILTIN_IDENTIFIER_ACCESSOR)
-#undef FORWARD_BUILTIN_IDENTIFIER_ACCESSOR
+#define DECLARE_BUILTIN_STATIC_IDENTIFIER_ACCESSOR(name) \\
+    static const JSC::Identifier& name##PublicName() { return JSC::Identifiers::name##Atom(); } \\
+    static const JSC::Identifier& name##PrivateName() { return JSC::Identifier::fromStaticSymbol(std::get<static_cast<unsigned>(PrivateNameIndex::name##Index)>(s_privateNameIdentifiers)); }
+    ${macroPrefix}_FOREACH_${objectMacro}_BUILTIN_FUNCTION_NAME(DECLARE_BUILTIN_STATIC_IDENTIFIER_ACCESSOR)
+#undef DECLARE_BUILTIN_STATIC_IDENTIFIER_ACCESSOR
 
 private:
+    static const std::array<JSC::StaticSymbolIdentifier, static_cast<unsigned>(PrivateNameIndex::Count)> s_privateNameIdentifiers;
+
     JSC::VM& m_vm;
 
 #define DECLARE_BUILTIN_SOURCE_MEMBERS(name, functionName, overriddenName, length) \\

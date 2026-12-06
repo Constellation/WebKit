@@ -108,14 +108,12 @@ using namespace HTMLNames;
 
 static const AtomString& buttonSlotName()
 {
-    static MainThreadNeverDestroyed<const AtomString> buttonSlot("buttonSlot"_s);
-    return buttonSlot;
+    return WTF::AtomStrings::buttonSlotAtom();
 }
 
 static const AtomString& listBoxSlotName()
 {
-    static MainThreadNeverDestroyed<const AtomString> listBoxSlot("listBoxSlot"_s);
-    return listBoxSlot;
+    return WTF::AtomStrings::listBoxSlotAtom();
 }
 
 // Only attributes decide this, so that slotting does not depend on style. Where the select is not
@@ -343,9 +341,7 @@ void HTMLSelectElement::didRecalcStyle(OptionSet<Style::Change> styleChange)
 
 const AtomString& HTMLSelectElement::formControlType() const
 {
-    static MainThreadNeverDestroyed<const AtomString> selectMultiple("select-multiple"_s);
-    static MainThreadNeverDestroyed<const AtomString> selectOne("select-one"_s);
-    return m_multiple ? selectMultiple : selectOne;
+    return m_multiple ? WTF::AtomStrings::selectMultipleAtom() : WTF::AtomStrings::selectOneAtom();
 }
 
 void HTMLSelectElement::optionSelectedByUser(int optionIndex, bool fireOnChangeNow, bool allowMultipleSelection)

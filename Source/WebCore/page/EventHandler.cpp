@@ -159,6 +159,7 @@
 #include <wtf/SetForScope.h>
 #include <wtf/StdLibExtras.h>
 #include <wtf/TZoneMallocInlines.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/TextStream.h>
 
 #if ENABLE(IOS_TOUCH_EVENTS)
@@ -4667,23 +4668,16 @@ bool EventHandler::internalKeyEvent(const PlatformKeyboardEvent& initialKeyEvent
 
 static FocusDirection focusDirectionForKey(const AtomString& keyIdentifier)
 {
-    static MainThreadNeverDestroyed<const AtomString> Down("Down"_s);
-    static MainThreadNeverDestroyed<const AtomString> Up("Up"_s);
-    static MainThreadNeverDestroyed<const AtomString> Left("Left"_s);
-    static MainThreadNeverDestroyed<const AtomString> Right("Right"_s);
+    if (keyIdentifier == WTF::AtomStrings::DownAtom())
+        return FocusDirection::Down;
+    if (keyIdentifier == WTF::AtomStrings::UpAtom())
+        return FocusDirection::Up;
+    if (keyIdentifier == WTF::AtomStrings::LeftAtom())
+        return FocusDirection::Left;
+    if (keyIdentifier == WTF::AtomStrings::RightAtom())
+        return FocusDirection::Right;
 
-    FocusDirection retVal = FocusDirection::None;
-
-    if (keyIdentifier == Down)
-        retVal = FocusDirection::Down;
-    else if (keyIdentifier == Up)
-        retVal = FocusDirection::Up;
-    else if (keyIdentifier == Left)
-        retVal = FocusDirection::Left;
-    else if (keyIdentifier == Right)
-        retVal = FocusDirection::Right;
-
-    return retVal;
+    return FocusDirection::None;
 }
 
 static void setInitialKeyboardSelection(LocalFrame& frame, SelectionDirection direction)

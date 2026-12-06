@@ -78,7 +78,7 @@ class _W3CTestConverter(HTMLParser):
         self._modified = False
 
         # These settings might vary between WebKit and Blink
-        css_property_file = self.path_from_webkit_root('Source', 'WebCore', 'css', 'CSSProperties.json')
+        css_property_file = self.path_from_webkit_root('Source', 'WTF', 'Scripts', 'CSS', 'CSSProperties.json')
 
         self.prefixed_properties = self.read_webkit_prefixed_css_property_list(css_property_file)
         prop_regex = r'([\s{]|^)(' + "|".join(prop.replace('-webkit-', '') for prop in self.prefixed_properties) + r')(\s+:|:)'

@@ -39,6 +39,7 @@
 #include <JavaScriptCore/AbstractSlotVisitorInlines.h>
 #include <wtf/NeverDestroyed.h>
 #include <wtf/StdLibExtras.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -181,20 +182,17 @@ private:
 
 const AtomString& ChildListRecord::type()
 {
-    static MainThreadNeverDestroyed<const AtomString> childList("childList"_s);
-    return childList;
+    return WTF::AtomStrings::childListAtom();
 }
 
 const AtomString& AttributesRecord::type()
 {
-    static MainThreadNeverDestroyed<const AtomString> attributes("attributes"_s);
-    return attributes;
+    return WTF::AtomStrings::attributesAtom();
 }
 
 const AtomString& CharacterDataRecord::type()
 {
-    static MainThreadNeverDestroyed<const AtomString> characterData("characterData"_s);
-    return characterData;
+    return WTF::AtomStrings::characterDataAtom();
 }
 
 } // namespace

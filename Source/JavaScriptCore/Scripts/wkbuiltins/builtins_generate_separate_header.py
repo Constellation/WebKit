@@ -114,10 +114,6 @@ class FunctionExecutable;
             (["WebCore"],
                 ("JavaScriptCore", "heap/SlotVisitorInlines.h"),
             ),
-
-            (["WebCore"],
-                ("wtf", "NeverDestroyed.h"),
-            ),
         ]
 
         return '\n'.join(self.generate_includes_from_entries(header_includes))

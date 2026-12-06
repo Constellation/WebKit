@@ -35,11 +35,6 @@ using namespace WebCore;
 namespace TestWebKitAPI {
 
 class FontShadowTest : public testing::Test {
-public:
-    void SetUp() override
-    {
-        WebCore::initializeCommonAtomStrings();
-    }
 };
 
 TEST_F(FontShadowTest, InvalidColor)

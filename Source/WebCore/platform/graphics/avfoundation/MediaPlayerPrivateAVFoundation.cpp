@@ -52,6 +52,7 @@
 #include <wtf/StdLibExtras.h>
 #include <wtf/StringPrintStream.h>
 #include <wtf/URL.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/CString.h>
 
 namespace WebCore {
@@ -933,9 +934,8 @@ bool MediaPlayerPrivateAVFoundation::canSaveMediaData() const
 
 bool MediaPlayerPrivateAVFoundation::shouldEnableInheritURIQueryComponent() const
 {
-    static NeverDestroyed<const AtomString> iTunesInheritsURIQueryComponent(MAKE_STATIC_STRING_IMPL("x-itunes-inherit-uri-query-component"));
     auto player = this->player();
-    return player && player->doesHaveAttribute(iTunesInheritsURIQueryComponent);
+    return player && player->doesHaveAttribute(WTF::AtomStrings::xItunesInheritURIQueryComponentAtom());
 }
 
 void MediaPlayerPrivateAVFoundation::queueTaskOnEventLoop(Function<void()>&& task)

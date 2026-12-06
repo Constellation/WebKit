@@ -119,6 +119,7 @@
 #import <wtf/WorkQueue.h>
 #import <wtf/cocoa/VectorCocoa.h>
 #import <wtf/darwin/DispatchExtras.h>
+#import <wtf/text/AtomStrings.h>
 #import <wtf/text/CString.h>
 #import <wtf/threads/BinarySemaphore.h>
 
@@ -3738,25 +3739,18 @@ void MediaPlayerPrivateAVFoundationObjC::setBufferingPolicy(MediaPlayer::Bufferi
 #if ENABLE(DATACUE_VALUE)
 static const AtomString& metadataType(NSString *avMetadataKeySpace)
 {
-    static MainThreadNeverDestroyed<const AtomString> quickTimeUserData("com.apple.quicktime.udta"_s);
-    static MainThreadNeverDestroyed<const AtomString> isoUserData("org.mp4ra"_s);
-    static MainThreadNeverDestroyed<const AtomString> quickTimeMetadata("com.apple.quicktime.mdta"_s);
-    static MainThreadNeverDestroyed<const AtomString> iTunesMetadata("com.apple.itunes"_s);
-    static MainThreadNeverDestroyed<const AtomString> id3Metadata("org.id3"_s);
-    static MainThreadNeverDestroyed<const AtomString> hlsDateRangeMetadata("com.apple.quicktime.HLS"_s);
-
     if ([avMetadataKeySpace isEqualToString:AVMetadataKeySpaceQuickTimeUserData])
-        return quickTimeUserData;
+        return WTF::AtomStrings::comAppleQuickTimeUdtaAtom();
     if ([avMetadataKeySpace isEqualToString:AVMetadataKeySpaceISOUserData])
-        return isoUserData;
+        return WTF::AtomStrings::orgMp4raAtom();
     if ([avMetadataKeySpace isEqualToString:AVMetadataKeySpaceQuickTimeMetadata])
-        return quickTimeMetadata;
+        return WTF::AtomStrings::comAppleQuickTimeMdtaAtom();
     if ([avMetadataKeySpace isEqualToString:AVMetadataKeySpaceiTunes])
-        return iTunesMetadata;
+        return WTF::AtomStrings::comAppleItunesAtom();
     if ([avMetadataKeySpace isEqualToString:AVMetadataKeySpaceID3])
-        return id3Metadata;
+        return WTF::AtomStrings::orgId3Atom();
     if ([avMetadataKeySpace isEqualToString:AVMetadataKeySpaceHLSDateRange])
-        return hlsDateRangeMetadata;
+        return WTF::AtomStrings::comAppleQuickTimeHLSAtom();
 
     return emptyAtom();
 }

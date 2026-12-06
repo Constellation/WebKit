@@ -24,7 +24,7 @@
 
 #include "CommonAtomStrings.h"
 #include "HTMLNames.h"
-#include <wtf/NeverDestroyed.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore::InputTypeNames {
 
@@ -38,26 +38,22 @@ const AtomString& button()
 
 const AtomString& checkbox()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("checkbox"_s);
-    return name;
+    return WTF::AtomStrings::checkboxAtom();
 }
 
 const AtomString& color()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("color"_s);
-    return name;
+    return WTF::AtomStrings::colorAtom();
 }
 
 const AtomString& date()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("date"_s);
-    return name;
+    return WTF::AtomStrings::dateAtom();
 }
 
 const AtomString& datetimelocal()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("datetime-local"_s);
-    return name;
+    return WTF::AtomStrings::datetimeLocalAtom();
 }
 
 const AtomString& email()
@@ -67,50 +63,42 @@ const AtomString& email()
 
 const AtomString& file()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("file"_s);
-    return name;
+    return WTF::AtomStrings::fileAtom();
 }
 
 const AtomString& hidden()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("hidden"_s);
-    return name;
+    return WTF::AtomStrings::hiddenAtom();
 }
 
 const AtomString& image()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("image"_s);
-    return name;
+    return WTF::AtomStrings::imageAtom();
 }
 
 const AtomString& month()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("month"_s);
-    return name;
+    return WTF::AtomStrings::monthAtom();
 }
 
 const AtomString& number()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("number"_s);
-    return name;
+    return WTF::AtomStrings::numberAtom();
 }
 
 const AtomString& password()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("password"_s);
-    return name;
+    return WTF::AtomStrings::passwordAtom();
 }
 
 const AtomString& radio()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("radio"_s);
-    return name;
+    return WTF::AtomStrings::radioAtom();
 }
 
 const AtomString& range()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("range"_s);
-    return name;
+    return WTF::AtomStrings::rangeAtom();
 }
 
 const AtomString& reset()
@@ -140,8 +128,7 @@ const AtomString& text()
 
 const AtomString& time()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("time"_s);
-    return name;
+    return WTF::AtomStrings::timeAtom();
 }
 
 const AtomString& url()
@@ -151,8 +138,7 @@ const AtomString& url()
 
 const AtomString& week()
 {
-    static MainThreadNeverDestroyed<const AtomString> name("week"_s);
-    return name;
+    return WTF::AtomStrings::weekAtom();
 }
 
 } // namespace WebCore::InputTypeNames

@@ -27,8 +27,6 @@
 #include "config.h"
 #include "ThreadGlobalData.h"
 
-#include "CachedResourceRequestInitiatorTypes.h"
-#include "EventNames.h"
 #include "FontCache.h"
 #include "MIMETypeRegistry.h"
 #include "QualifiedNameCache.h"
@@ -114,18 +112,6 @@ ThreadGlobalData& threadGlobalDataSlow()
 }
 
 #endif
-
-void ThreadGlobalData::initializeCachedResourceRequestInitiatorTypes()
-{
-    ASSERT(!m_cachedResourceRequestInitiatorTypes);
-    lazyInitialize(m_cachedResourceRequestInitiatorTypes, makeUnique<CachedResourceRequestInitiatorTypes>());
-}
-
-void ThreadGlobalData::initializeEventNames()
-{
-    ASSERT(!m_eventNames);
-    lazyInitialize(m_eventNames, EventNames::create());
-}
 
 void ThreadGlobalData::initializeQualifiedNameCache()
 {

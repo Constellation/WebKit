@@ -48,6 +48,7 @@
 #include "UserAgentStyleSheets.h"
 #include <wtf/NeverDestroyed.h>
 #include <wtf/TZoneMallocInlines.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -57,8 +58,7 @@ using namespace HTMLNames;
 
 static const AtomString& summarySlotName()
 {
-    static MainThreadNeverDestroyed<const AtomString> summarySlot("summarySlot"_s);
-    return summarySlot;
+    return WTF::AtomStrings::summarySlotAtom();
 }
 
 class DetailsSlotAssignment final : public NamedSlotAssignment {

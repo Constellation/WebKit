@@ -39,6 +39,7 @@
 #include <wtf/StdLibExtras.h>
 #include <wtf/TZoneMallocInlines.h>
 #include <wtf/text/AtomString.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -334,20 +335,17 @@ void MediaController::setMuted(bool flag)
 
 static const AtomString& playbackStateWaiting()
 {
-    static MainThreadNeverDestroyed<const AtomString> waiting("waiting"_s);
-    return waiting;
+    return WTF::AtomStrings::waitingAtom();
 }
 
 static const AtomString& playbackStatePlaying()
 {
-    static MainThreadNeverDestroyed<const AtomString> playing("playing"_s);
-    return playing;
+    return WTF::AtomStrings::playingAtom();
 }
 
 static const AtomString& playbackStateEnded()
 {
-    static MainThreadNeverDestroyed<const AtomString> ended("ended"_s);
-    return ended;
+    return WTF::AtomStrings::endedAtom();
 }
 
 const AtomString& MediaController::playbackState() const

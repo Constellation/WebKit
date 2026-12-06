@@ -31,6 +31,7 @@
 #include "CSSPropertyParserState.h"
 #include "CSSSubstitutionParser.h"
 #include <wtf/text/AtomString.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore::CSSPropertyParserHelpers {
 
@@ -45,8 +46,7 @@ RefPtr<CSSValue> consumeFunctionResult(CSSParserTokenRange& range, CSS::Property
 {
     // https://www.w3.org/TR/css-mixins-1/#descdef-function-result
     // Per spec, the result descriptor is treated as a custom property named "result".
-    static MainThreadNeverDestroyed<const AtomString> resultName { "result"_s };
-    return CSSSubstitutionParser::parseDeclarationValue(resultName, range.consumeAll(), state.context);
+    return CSSSubstitutionParser::parseDeclarationValue(WTF::AtomStrings::resultAtom(), range.consumeAll(), state.context);
 }
 
 } // namespace WebCore::CSSPropertyParserHelpers

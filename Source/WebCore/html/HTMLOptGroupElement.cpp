@@ -43,6 +43,7 @@
 #include "UserAgentParts.h"
 #include <wtf/StdLibExtras.h>
 #include <wtf/TZoneMallocInlines.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -205,8 +206,7 @@ bool HTMLOptGroupElement::isFocusable() const
 
 const AtomString& HTMLOptGroupElement::formControlType() const
 {
-    static MainThreadNeverDestroyed<const AtomString> optgroup("optgroup"_s);
-    return optgroup;
+    return WTF::AtomStrings::optgroupAtom();
 }
 
 void HTMLOptGroupElement::childrenChanged(const ChildChange& change)

@@ -46,6 +46,7 @@
 #include "SecurityPolicy.h"
 #include "ServiceWorkerRegistrationData.h"
 #include <wtf/NeverDestroyed.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/StringBuilder.h>
 
 #if ENABLE(LOCKDOWN_MODE_API)
@@ -95,8 +96,7 @@ const AtomString& CachedResourceRequest::initiatorType() const
     if (!m_initiatorType.isEmpty())
         return m_initiatorType;
 
-    static MainThreadNeverDestroyed<const AtomString> defaultName("other"_s);
-    return defaultName;
+    return WTF::AtomStrings::otherAtom();
 }
 
 void CachedResourceRequest::updateForAccessControl(Document& document)

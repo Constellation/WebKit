@@ -69,14 +69,16 @@ def main():
 
 #pragma once
 
-#include <WebCore/ThreadGlobalData.h>
+#include <WebCore/PlatformExportMacros.h>
 #include <array>
 #include <functional>
 #include <wtf/HashSet.h>
+#include <wtf/NeverDestroyed.h>
 #include <wtf/OptionSet.h>
 #include <wtf/RobinHoodHashMap.h>
 #include <wtf/text/AtomString.h>
 #include <wtf/text/AtomStringHash.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/StringView.h>
 
 namespace WebCore {
@@ -133,7 +135,7 @@ private:
 };
 
 struct EventNames {
-    WTF_MAKE_NONCOPYABLE(EventNames); WTF_DEPRECATED_MAKE_FAST_ALLOCATED(EventNames);
+    WTF_MAKE_NONCOPYABLE(EventNames);
 public:''')
 
         for name in sorted(event_names_input.keys()):
@@ -147,12 +149,6 @@ public:''')
 
         writeln('''
     EventTypeInfo typeInfoForEvent(const AtomString&) const;
-
-    template<class... Args>
-    static std::unique_ptr<EventNames> create(Args&&... args)
-    {
-        return std::unique_ptr<EventNames>(new EventNames(std::forward<Args>(args)...));
-    }
 ''')
         writeln(f'    std::array<const AtomString, {len(event_names_input)}> allEventNames() const;')
         writeln(f'')
@@ -168,20 +164,15 @@ public:''')
         writeln(f'    const AtomString& eventNameFromEventType(EventType) const;')
         writeln('''
 private:
+    friend class WTF::NeverDestroyed<const EventNames>;
     EventNames();
 
     MemoryCompactLookupOnlyRobinHoodHashMap<AtomString, EventTypeInfo> m_typeInfoMap;
 };
 
-const EventNames& eventNames();
+WEBCORE_EXPORT const EventNames& eventNames();
 
-// Unlike eventNames(), this is thread-safe: it matches by content rather than by AtomString identity.
 bool isEventHandlerAttributeName(StringView);
-
-inline const EventNames& eventNames()
-{
-    return threadGlobalDataSingleton().eventNames();
-}
 
 inline EventTypeInfo EventNames::typeInfoForEvent(const AtomString& eventType) const
 {
@@ -221,18 +212,7 @@ inline EventTypeInfo EventNames::typeInfoForEvent(const AtomString& eventType) c
 namespace WebCore {
 ''')
 
-        # Generate static constexpr StaticStringImpl declarations
-        for name in sorted(event_names_input.keys()):
-            conditional = event_names_input[name].get('conditional', None)
-            if conditional:
-                writeln(f'#if {conditional}')
-            writeln(f'static constexpr StringImpl::StaticStringImpl {name}Data("{name}", StringImpl::StringAtom);')
-            if conditional:
-                writeln('#endif')
-
-        writeln('')
-
-        # Generate constructor using StaticStringImpl references
+        # Generate constructor using static atoms from WTF::AtomStrings
         writeln('EventNames::EventNames()')
 
         delimiter = ':'
@@ -240,19 +220,19 @@ namespace WebCore {
             conditional = event_names_input[name].get('conditional', None)
             if conditional:
                 writeln(f'#if {conditional}')
-            writeln(f'    {delimiter} {name}Event({name}Data)')
+            writeln(f'    {delimiter} {name}Event(WTF::AtomStrings::{name}Atom())')
             delimiter = ','
             if conditional:
                 writeln('#endif')
 
-        # m_typeInfoMap uses already-initialized member variables as keys
+        # m_typeInfoMap uses static atoms as keys
         writeln(f'    {delimiter} m_typeInfoMap({{')
         for name in sorted(event_names_input.keys()):
             entry = event_names_input[name]
             conditional = entry.get('conditional', None)
             if conditional:
                 writeln(f'#if {conditional}')
-            write(f'        {{ \"{name}\"_s, {{ EventType::{name}, {{ ')
+            write(f'        {{ AtomString {{ WTF::AtomStrings::{name}Atom() }}, {{ EventType::{name}, {{ ')
             categories = entry.get('categories', [])
             if categories:
                 for category in categories[:-1]:
@@ -269,6 +249,12 @@ namespace WebCore {
         writeln('    })')
         writeln('{ }')
         writeln('')
+        writeln('const EventNames& eventNames()')
+        writeln('{')
+        writeln('    static NeverDestroyed<const EventNames> names;')
+        writeln('    return names;')
+        writeln('}')
+        writeln('')
         writeln(f'std::array<const AtomString, {len(event_names_input)}> EventNames::allEventNames() const')
         writeln('{')
         writeln('    return { {')
@@ -282,8 +268,6 @@ namespace WebCore {
         writeln('''    } };''')
         writeln('}')
         writeln('')
-        # Content-keyed and immutable, so unlike an AtomString-keyed table this is safe to share
-        # between threads: AtomStrings are per-thread and compare by pointer identity.
         writeln('static constexpr SortedArraySet eventHandlerAttributeNameSet { WTF::toArray<ComparableASCIILiteral>({')
         for name in sorted(event_names_input.keys(), key=lambda name: 'on' + name.lower()):
             conditional = event_names_input[name].get('conditional', None)

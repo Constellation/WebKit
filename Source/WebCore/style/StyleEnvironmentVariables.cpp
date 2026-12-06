@@ -41,6 +41,7 @@
 #include <wtf/NeverDestroyed.h>
 #include <wtf/TZoneMallocInlines.h>
 #include <wtf/ZippedRange.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 namespace Style {
@@ -89,35 +90,25 @@ RefPtr<const CustomProperty> EnvironmentVariables::valueForName(const AtomString
 
 const AtomString& EnvironmentVariables::nameForVariable(UADefinedVariable variable) const
 {
-    static MainThreadNeverDestroyed<const AtomString> safeAreaInsetTopName("safe-area-inset-top"_s);
-    static MainThreadNeverDestroyed<const AtomString> safeAreaInsetRightName("safe-area-inset-right"_s);
-    static MainThreadNeverDestroyed<const AtomString> safeAreaInsetBottomName("safe-area-inset-bottom"_s);
-    static MainThreadNeverDestroyed<const AtomString> safeAreaInsetLeftName("safe-area-inset-left"_s);
-    static MainThreadNeverDestroyed<const AtomString> fullscreenInsetTopName("fullscreen-inset-top"_s);
-    static MainThreadNeverDestroyed<const AtomString> fullscreenInsetLeftName("fullscreen-inset-left"_s);
-    static MainThreadNeverDestroyed<const AtomString> fullscreenInsetBottomName("fullscreen-inset-bottom"_s);
-    static MainThreadNeverDestroyed<const AtomString> fullscreenInsetRightName("fullscreen-inset-right"_s);
-    static MainThreadNeverDestroyed<const AtomString> fullscreenAutoHideDurationName("fullscreen-auto-hide-duration"_s);
-
     switch (variable) {
     case UADefinedVariable::SafeAreaInsetTop:
-        return safeAreaInsetTopName;
+        return WTF::AtomStrings::safeAreaInsetTopAtom();
     case UADefinedVariable::SafeAreaInsetRight:
-        return safeAreaInsetRightName;
+        return WTF::AtomStrings::safeAreaInsetRightAtom();
     case UADefinedVariable::SafeAreaInsetBottom:
-        return safeAreaInsetBottomName;
+        return WTF::AtomStrings::safeAreaInsetBottomAtom();
     case UADefinedVariable::SafeAreaInsetLeft:
-        return safeAreaInsetLeftName;
+        return WTF::AtomStrings::safeAreaInsetLeftAtom();
     case UADefinedVariable::FullscreenInsetTop:
-        return fullscreenInsetTopName;
+        return WTF::AtomStrings::fullscreenInsetTopAtom();
     case UADefinedVariable::FullscreenInsetLeft:
-        return fullscreenInsetLeftName;
+        return WTF::AtomStrings::fullscreenInsetLeftAtom();
     case UADefinedVariable::FullscreenInsetBottom:
-        return fullscreenInsetBottomName;
+        return WTF::AtomStrings::fullscreenInsetBottomAtom();
     case UADefinedVariable::FullscreenInsetRight:
-        return fullscreenInsetRightName;
+        return WTF::AtomStrings::fullscreenInsetRightAtom();
     case UADefinedVariable::FullscreenAutoHideDuration:
-        return fullscreenAutoHideDurationName;
+        return WTF::AtomStrings::fullscreenAutoHideDurationAtom();
     }
 
     return nullAtom();

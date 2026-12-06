@@ -28,6 +28,7 @@
 #include <optional>
 #include <wtf/text/ASCIILiteral.h>
 #include <wtf/text/AtomString.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/StringView.h>
 
 namespace WebCore {
@@ -52,13 +53,11 @@ inline std::optional<ShadowRootMode> parseShadowRootMode(StringView value)
 
 inline const AtomString& serializeShadowRootMode(ShadowRootMode mode)
 {
-    static MainThreadNeverDestroyed<const AtomString> open(shadowRootModeOpenLiteral);
-    static MainThreadNeverDestroyed<const AtomString> closed(shadowRootModeClosedLiteral);
     switch (mode) {
     case ShadowRootMode::Open:
-        return open;
+        return WTF::AtomStrings::openAtom();
     case ShadowRootMode::Closed:
-        return closed;
+        return WTF::AtomStrings::closedAtom();
     case ShadowRootMode::UserAgent:
         break;
     }

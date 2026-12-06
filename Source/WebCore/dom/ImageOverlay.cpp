@@ -70,6 +70,7 @@
 #include <wtf/Scope.h>
 #include <wtf/WeakPtr.h>
 #include <wtf/text/AtomString.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/MakeString.h>
 #include <wtf/unicode/CharacterNames.h>
 
@@ -81,34 +82,29 @@ namespace WebCore::ImageOverlay {
 
 static const AtomString& imageOverlayElementIdentifier()
 {
-    static MainThreadNeverDestroyed<const AtomString> identifier("image-overlay"_s);
-    return identifier;
+    return WTF::AtomStrings::imageOverlayAtom();
 }
 
 static const AtomString& imageOverlayDataDetectorClass()
 {
-    static MainThreadNeverDestroyed<const AtomString> className("image-overlay-data-detector-result"_s);
-    return className;
+    return WTF::AtomStrings::imageOverlayDataDetectorResultAtom();
 }
 
 #if ENABLE(IMAGE_ANALYSIS)
 
 static const AtomString& imageOverlayLineClass()
 {
-    static MainThreadNeverDestroyed<const AtomString> className("image-overlay-line"_s);
-    return className;
+    return WTF::AtomStrings::imageOverlayLineAtom();
 }
 
 static const AtomString& imageOverlayTextClass()
 {
-    static MainThreadNeverDestroyed<const AtomString> className("image-overlay-text"_s);
-    return className;
+    return WTF::AtomStrings::imageOverlayTextAtom();
 }
 
 static const AtomString& imageOverlayBlockClass()
 {
-    static MainThreadNeverDestroyed<const AtomString> className("image-overlay-block"_s);
-    return className;
+    return WTF::AtomStrings::imageOverlayBlockAtom();
 }
 
 #endif // ENABLE(IMAGE_ANALYSIS)

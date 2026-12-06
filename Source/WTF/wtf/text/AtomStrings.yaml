@@ -1023,3 +1023,1232 @@
 - listenerID
 - IPC
 - dataSize
+
+# WebCore: builtin names
+- AbortSignal
+- AbstractRange
+- AnalyserNode
+- Animation
+- AnimationEffect
+- AnimationPlaybackEvent
+- AnimationTimeline
+- AnimationTrigger
+- ApplePayReferenceSession
+- ApplePaySession
+- ApplePaySetup
+- ApplePaySetupFeature
+- AttachmentElement
+- Audio
+- AudioBuffer
+- AudioBufferSourceNode
+- AudioContext
+- AudioData
+- AudioDecoder
+- AudioEncoder
+- AudioDestinationNode
+- AudioListener
+- AudioNode
+- AudioParam
+- AudioParamMap
+- AudioProcessingEvent
+- AudioScheduledSourceNode
+- AudioSession
+- AudioSinkInfo
+- AudioWorklet
+- AudioWorkletGlobalScope
+- AudioWorkletNode
+- AudioWorkletProcessor
+- AuthenticatorAssertionResponse
+- AuthenticatorAttestationResponse
+- AuthenticatorResponse
+- BackgroundFetchEvent
+- BackgroundFetchManager
+- BackgroundFetchRecord
+- BackgroundFetchRegistration
+- BackgroundFetchUpdateUIEvent
+- BarcodeDetector
+- BaseAudioContext
+- BiquadFilterNode
+- BlobEvent
+- BroadcastChannel
+- BufferedChangeEvent
+- Cache
+- CacheStorage
+- CameraMovedEvent
+- CaretPosition
+- ChannelMergerNode
+- ChannelSplitterNode
+- Client
+- Clients
+- Clipboard
+- ClipboardItem
+- CloseWatcher
+- CompressionStream
+- CompressionStreamEncoder
+- CompressionStreamTransform
+- ConstantSourceNode
+- ContactsManager
+- ContentVisibilityAutoStateChangeEvent
+- ConvolverNode
+- CreateHTMLCallback
+- CreateScriptCallback
+- CreateScriptURLCallback
+- Credential
+- CredentialsContainer
+- CryptoKey
+- CSSAnimation
+- CSSCounterStyleRule
+- CSSColor
+- CSSColorValue
+- CSSEnvironmentMapRule
+- CSSFunctionDeclarations
+- CSSFunctionDescriptors
+- CSSFunctionRule
+- CSSHSL
+- CSSHWB
+- CSSImageValue
+- CSSOMKeywordValue
+- CSSLCH
+- CSSLab
+- CSSMathClamp
+- CSSMathInvert
+- CSSMathMax
+- CSSMathMin
+- CSSMathNegate
+- CSSMathProduct
+- CSSMathSum
+- CSSMathValue
+- CSSMatrixComponent
+- CSSNumericArray
+- CSSNumericValue
+- CSSOKLCH
+- CSSOKLab
+- CSSPaintSize
+- CSSPerspective
+- CSSPositionTryDescriptors
+- CSSPositionTryRule
+- CSSRGB
+- CSSRotate
+- CSSScale
+- CSSScopeRule
+- CSSSkew
+- CSSSkewX
+- CSSSkewY
+- CSSStartingStyleRule
+- CSSStyleValue
+- CSSTransformComponent
+- CSSTransformValue
+- CSSTransition
+- CSSTranslate
+- CSSUnitValue
+- CSSUnparsedValue
+- CSSVariableReferenceValue
+- CSSViewTransitionRule
+- CommandEvent
+- CookieChangeEvent
+- CookieStore
+- CookieStoreManager
+- CustomElementRegistry
+- CustomEffect
+- CustomStateSet
+- Database
+- DataTransferItem
+- DataTransferItemList
+- DecompressionStream
+- DecompressionStreamDecoder
+- DecompressionStreamTransform
+- DelayNode
+- DeviceMotionEvent
+- DeviceOrientationEvent
+- DevicePosture
+- DigitalCredential
+- DocumentPictureInPicture
+- DocumentPictureInPictureEvent
+- DocumentTimeline
+- DynamicsCompressorNode
+- ElementImage
+- ElementInternals
+- EncodedAudioChunk
+- EncodedVideoChunk
+- EventCounts
+- ExtendableCookieChangeEvent
+- ExtendableEvent
+- ExtendableMessageEvent
+- FakeXRDevice
+- FakeXRInputController
+- FaceDetector
+- FetchEvent
+- FileSystem
+- FileSystemDirectoryEntry
+- FileSystemDirectoryHandle
+- FileSystemDirectoryHandleIterator
+- FileSystemDirectoryReader
+- FileSystemEntry
+- FileSystemFileEntry
+- FileSystemFileHandle
+- FileSystemHandle
+- FileSystemSyncAccessHandle
+- FileSystemWritableFileStream
+- FragmentDirective
+- GainNode
+- GPU
+- GPUAdapter
+- GPUAdapterInfo
+- GPUBindGroup
+- GPUBindGroupLayout
+- GPUBuffer
+- GPUBufferUsage
+- GPUCanvasContext
+- GPUColorWrite
+- GPUCommandBuffer
+- GPUCommandEncoder
+- GPUCompilationInfo
+- GPUCompilationMessage
+- GPUComputePassEncoder
+- GPUComputePipeline
+- GPUDevice
+- GPUDeviceLostInfo
+- GPUError
+- GPUExternalTexture
+- GPUInternalError
+- GPUMapMode
+- GPUOutOfMemoryError
+- GPUPipelineLayout
+- GPUQuerySet
+- GPUQueue
+- GPUPipelineError
+- GPURenderBundle
+- GPURenderBundleEncoder
+- GPURenderPassEncoder
+- GPURenderPipeline
+- GPUSampler
+- GPUShaderModule
+- GPUShaderStage
+- GPUSupportedFeatures
+- GPUSupportedLimits
+- GPUTexture
+- GPUTextureUsage
+- GPUTextureView
+- GPUUncapturedErrorEvent
+- GPUValidationError
+- Gamepad
+- GamepadButton
+- GamepadEvent
+- GamepadHapticActuator
+- Geolocation
+- GeolocationCoordinates
+- GeolocationPosition
+- GeolocationPositionError
+- HighlightRegistry
+- Highlight
+- HTMLAttachmentElement
+- HTMLAudioElement
+- HTMLDialogElement
+- HTMLDataListElement
+- HTMLEmbedElement
+- HTMLModelElement
+- HTMLSelectedContentElement
+- Headers
+- IDBCursor
+- IDBCursorWithValue
+- IDBDatabase
+- IDBFactory
+- IDBIndex
+- IDBKeyRange
+- IDBObjectStore
+- IDBOpenDBRequest
+- IDBRecord
+- IDBRequest
+- IDBTransaction
+- IDBVersionChangeEvent
+- IIRFilterNode
+- ImageBitmap
+- ImageBitmapRenderingContext
+- ImageCapture
+- ImageDecoder
+- ImageTrack
+- ImageTrackList
+- IdleDeadline
+- InputDeviceInfo
+- InputEvent
+- InstallEvent
+- IntersectionObserver
+- IntersectionObserverEntry
+- LargestContentfulPaint
+- KeyframeEffect
+- Lock
+- LockManager
+- ManagedMediaSource
+- ManagedSourceBuffer
+- MathMLAnchorElement
+- MathMLElement
+- MathMLMathElement
+- MediaCapabilities
+- MediaCapabilitiesInfo
+- MediaDevices
+- MediaDeviceInfo
+- MediaElementAudioSourceNode
+- MediaEncryptedEvent
+- MediaKeyMessageEvent
+- MediaKeySession
+- MediaKeyStatusMap
+- MediaKeySystemAccess
+- MediaKeys
+- MediaQueryListEvent
+- MediaRecorder
+- MediaRecorderErrorEvent
+- MediaSessionCoordinator
+- MediaSource
+- MediaSourceHandle
+- MediaStream
+- MediaStreamAudioDestinationNode
+- MediaStreamAudioSourceNode
+- MediaStreamTrack
+- MediaStreamTrackHandle
+- MediaStreamTrackProcessor
+- MerchantValidationEvent
+- MockRTCRtpTransform
+- MutationEvent
+- NavigateEvent
+- Navigation
+- NavigationCurrentEntryChangeEvent
+- NavigationDestination
+- NavigationHistoryEntry
+- NavigationPrecommitController
+- NavigationPreloadManager
+- NavigationTransition
+- NavigatorCredentials
+- NavigatorUA
+- NavigatorUAData
+- NavigatorMediaDevices
+- NavigatorPermissions
+- NavigatorUserMedia
+- Notification
+- NotificationEvent
+- Observable
+- OfflineAudioCompletionEvent
+- OfflineAudioContext
+- OffscreenCanvas
+- OffscreenCanvasRenderingContext2D
+- Origin
+- OscillatorNode
+- PaintEvent
+- PaintRenderingContext2D
+- PannerNode
+- PaymentAddress
+- PaymentMethodChangeEvent
+- PaymentRequest
+- PaymentRequestUpdateEvent
+- PaymentResponse
+- PerformanceNavigationTiming
+- PhoneNumberPossessionCredential
+- PictureInPictureEvent
+- PictureInPictureWindow
+- PaintWorkletGlobalScope
+- PerformanceEntry
+- PerformanceEntryList
+- PerformanceEventTiming
+- PerformanceMark
+- PerformanceMeasure
+- PerformanceObserver
+- PerformanceObserverEntryList
+- PerformancePaintTiming
+- PerformanceResourceTiming
+- PerformanceServerTiming
+- PeriodicWave
+- PermissionDescriptor
+- PermissionStatus
+- Permissions
+- PointerEvent
+- PublicKeyCredential
+- PushEvent
+- PushManager
+- PushMessageData
+- PushSubscription
+- PushSubscriptionChangeEvent
+- PushSubscriptionOptions
+- ReportingObserver
+- ResizeObserver
+- ResizeObserverEntry
+- RTCCertificate
+- RTCDTMFSender
+- RTCDTMFToneChangeEvent
+- RTCDataChannel
+- RTCDataChannelEvent
+- RTCDtlsTransport
+- RTCEncodedAudioFrame
+- RTCEncodedVideoFrame
+- RTCError
+- RTCErrorEvent
+- RTCIceCandidate
+- RTCIceTransport
+- RTCPeerConnection
+- RTCPeerConnectionIceEvent
+- RTCPeerConnectionIceErrorEvent
+- RTCRtpReceiver
+- RTCRtpScriptTransform
+- RTCRtpScriptTransformer
+- RTCRtpScriptTransformerContext
+- RTCRtpSender
+- RTCRtpTransceiver
+- RTCRtpTransform
+- RTCSctpTransport
+- RTCSessionDescription
+- RTCStatsReport
+- RTCTrackEvent
+- RTCTransformEvent
+- ReadableByteStreamController
+- ReadableStreamBYOBReader
+- ReadableStreamBYOBRequest
+- ReadableStream
+- ReadableStreamDefaultController
+- ReadableStreamDefaultReader
+- RemotePlayback
+- Request
+- Response
+- SFrameTransformErrorEvent
+- SQLError
+- SQLResultSet
+- SQLResultSetRowList
+- SQLTransaction
+- Scheduler
+- ScreenLuminance
+- ScreenOrientation
+- ScrollTimeline
+- ServiceWorker
+- ServiceWorkerContainer
+- ServiceWorkerGlobalScope
+- ServiceWorkerRegistration
+- ShadowRoot
+- SharedWorker
+- SharedWorkerGlobalScope
+- SpeechRecognition
+- SpeechRecognitionAlternative
+- SpeechRecognitionErrorEvent
+- SpeechRecognitionEvent
+- SpeechRecognitionResult
+- SpeechRecognitionResultList
+- SourceBuffer
+- SourceBufferList
+- StaticRange
+- StereoPannerNode
+- StylePropertyMapReadOnly
+- StylePropertyMap
+- StorageManager
+- StorageManagerFileSystem
+- Subscriber
+- SubtleCrypto
+- TextDecoderStream
+- TextDecoderStreamDecoder
+- TextDetector
+- TextEncoderStream
+- TextEncoderStreamEncoder
+- TextTrackCue
+- TextTrackCueGeneric
+- ToggleEvent
+- TransformStream
+- TransformStreamDefaultController
+- TrustedHTML
+- TrustedScript
+- TrustedScriptURL
+- TrustedTypePolicy
+- TrustedTypePolicyFactory
+- TrustedTypePolicyOptions
+- URLPattern
+- UndoItem
+- UndoManager
+- VideoDecoder
+- VideoEncoder
+- VideoFrame
+- ViewTimeline
+- ViewTransition
+- ViewTransitionTypeSet
+- Viewport
+- VisualViewport
+- WGSLLanguageFeatures
+- WakeLock
+- WakeLockSentinel
+- WaveShaperNode
+- WebAuthnOperationException
+- WebGL2RenderingContext
+- WebGLActiveInfo
+- WebGLBuffer
+- WebGLContextEvent
+- WebGLFramebuffer
+- WebGLProgram
+- WebGLQuery
+- WebGLRenderbuffer
+- WebGLRenderingContext
+- WebGLSampler
+- WebGLShader
+- WebGLShaderPrecisionFormat
+- WebGLSync
+- WebGLTexture
+- WebGLTransformFeedback
+- WebGLUniformLocation
+- WebGLVertexArrayObject
+- WebKitMediaKeyError
+- WebKitMediaKeyMessageEvent
+- WebKitMediaKeyNeededEvent
+- WebKitMediaKeySession
+- WebKitMediaKeys
+- WebKitNodeSnapshot
+- WebKitJSHandle
+- WebSocket
+- WebTransport
+- WebTransportBidirectionalStream
+- WebTransportDatagramDuplexStream
+- WebTransportDatagramsWritable
+- WebTransportError
+- WebTransportReceiveStream
+- WebTransportSendGroup
+- WebTransportSendStream
+- WebTransportWriter
+- WindowClient
+- Worker
+- Worklet
+- WorkletGlobalScope
+- WritableStream
+- WritableStreamDefaultController
+- WritableStreamDefaultWriter
+- XMLHttpRequest
+- XRAnchor
+- XRAnchorSet
+- XRBoundedReferenceSpace
+- XRCompositionLayer
+- XRCubeLayer
+- XRCylinderLayer
+- XREquirectLayer
+- XRFrame
+- XRGPUBinding
+- XRGPULayerInit
+- XRGPUProjectionLayerInit
+- XRGPUSubImage
+- XRHand
+- XRHitTestResult
+- XRHitTestSource
+- XRInputSource
+- XRInputSourceArray
+- XRInputSourceEvent
+- XRInputSourcesChangeEvent
+- XRJointPose
+- XRJointSpace
+- XRLayer
+- XRLayerEvent
+- XRPlane
+- XRPlaneSet
+- XRPose
+- XRProjectionLayer
+- XRQuadLayer
+- XRRay
+- XRReferenceSpace
+- XRReferenceSpaceEvent
+- XRRenderState
+- XRRigidTransform
+- XRSession
+- XRSessionEvent
+- XRSpace
+- XRSubImage
+- XRSystem
+- XRTest
+- XRTransientInputHitTest
+- XRTransientInputHitTestResult
+- XRTransientInputHitTestSource
+- XRView
+- XRViewerPose
+- XRViewport
+- XRWebGLBinding
+- XRWebGLLayer
+- XRWebGLSubImage
+- XSLTProcessor
+- VideoTrackGenerator
+- abortAlgorithm
+- abortSteps
+- addAbortAlgorithmToSignal
+- appendFromJS
+- autoAllocateChunkSize
+- backingMap
+- backingSet
+- backpressure
+- backpressureChangePromise
+- blur
+- body
+- byobRequest
+- cachedAttrAssociatedElements
+- caches
+- cancel
+- cancelAlgorithm
+- cancelAnimationFrame
+- cancelIdleCallback
+- cloneArrayBuffer
+- close
+- closeAlgorithm
+- closeRequest
+- closeRequested
+- closed
+- closedPromise
+- closedPromiseCapability
+- collectMatchingElementsInFlatTree
+- consume
+- consumeChunk
+- controlledReadableStream
+- controller
+- convertRectToMainFrameCoordinates
+- cookieStore
+- createAbortSignal
+- createImageBitmap
+- createReadableStream
+- createWritableStreamFromInternal
+- crossOriginIsolated
+- customElements
+- decode
+- didDetectExtraBytes
+- disturbed
+- document
+- documentPictureInPicture
+- encode
+- encoding
+- errorSteps
+- fatal
+- fetch
+- FetchLaterResult
+- fetchLater
+- fetchRequest
+- FileReader
+- FileReaderSync
+- fillFromJS
+- finishConsumingStream
+- flush
+- flushAlgorithm
+- focus
+- frames
+- getGlobalObject
+- getInternalReadableStream
+- getInternalWritableStream
+- getMatchedCSSRules
+- getTracks
+- getUserMedia
+- globalObject
+- gpu
+- highWaterMark
+- href
+- ignoreBOM
+- inFlightCloseRequest
+- inFlightWriteRequest
+- indexedDB
+- initializeWith
+- internalReadable
+- internalStream
+- internalWritable
+- isAbortSignal
+- isDisturbed
+- isLoading
+- isSecureContext
+- localStorage
+- localStreams
+- makeDOMException
+- makeGetterTypeError
+- makeThisTypeError
+- matchingElementInFlatTree
+- mediaStreamTrackConstraints
+- navigation
+- onbackgroundfetchsuccess
+- onbackgroundfetchfail
+- onbackgroundfetchabort
+- onbackgroundfetchclick
+- onbeforematch
+- oncommand
+- oncookiechange
+- ondevicemotion
+- ondeviceorientation
+- onnotificationclick
+- onnotificationclose
+- onpush
+- onpushsubscriptionchange
+- onrtctransform
+- onscrollend
+- ontouchcancel
+- ontouchend
+- ontouchmove
+- ontouchstart
+- ontouchforcechange
+- onuncapturederror
+- onvrdisplayactivate
+- onvrdisplayblur
+- onvrdisplayconnect
+- onvrdisplaydeactivate
+- onvrdisplaydisconnect
+- onvrdisplayfocus
+- onvrdisplaypresentchange
+- openDatabase
+- opener
+- originAgentCluster
+- operations
+- ownerReadableStream
+- parent
+- pendingPullIntos
+- postMessage
+- privateGetStats
+- pull
+- pullAgain
+- pullAlgorithm
+- pulling
+- pushManager
+- queue
+- queuedAddIceCandidate
+- queuedCreateAnswer
+- queuedCreateOffer
+- queuedSetLocalDescription
+- queuedSetRemoteDescription
+- readable
+- readIntoRequests
+- readRequests
+- readableStreamController
+- reader
+- readyPromise
+- readyPromiseCapability
+- removeAbortAlgorithmFromSignal
+- requestAnimationFrame
+- requestIdleCallback
+- response
+- responseCacheIsValid
+- retrieveResponse
+- scheduler
+- self
+- sessionStorage
+- setBody
+- setBodyFromInputRequest
+- setStatus
+- showModalDialog
+- signal
+- signalAbort
+- speechSynthesis
+- SpeechSynthesis
+- SpeechSynthesisErrorEvent
+- SpeechSynthesisEvent
+- SpeechSynthesisUtterance
+- SpeechSynthesisVoice
+- startConsumingStream
+- started
+- startedPromise
+- state
+- storedError
+- strategy
+- strategyHWM
+- strategySizeAlgorithm
+- stream
+- streamClosed
+- streamClosing
+- streamErrored
+- streamReadable
+- streamWaiting
+- streamWritable
+- structuredCloneForStream
+- timeline
+- top
+- textDecoderStreamDecoder
+- textDecoderStreamTransform
+- textEncoderStreamEncoder
+- textEncoderStreamTransform
+- transformAlgorithm
+- trustedTypes
+- underlyingByteSource
+- underlyingSink
+- underlyingSource
+- utils
+- view
+- viewport
+- visualViewport
+- webkit
+- webkitAudioContext
+- webkitAudioPannerNode
+- webkitIDBCursor
+- webkitIDBDatabase
+- webkitIDBFactory
+- webkitIDBIndex
+- webkitIDBKeyRange
+- webkitIDBObjectStore
+- webkitIDBRequest
+- webkitIDBTransaction
+- webkitIndexedDB
+- webkitOfflineAudioContext
+- webkitOscillatorNode
+- webkitSpeechRecognition
+- window
+- writeAlgorithm
+- writing
+- writer
+- pendingAbortRequest
+- writeRequests
+
+# WebCore: builtin function names
+- acquireReadableStreamDefaultReader
+- acquireWritableStreamDefaultWriter
+- createFulfilledPromise
+- createInternalReadableStreamDefaultReader
+- createInternalReadableStreamFromUnderlyingSource
+- createInternalTransformStreamFromTransformer
+- createInternalWritableStreamFromUnderlyingSink
+- createTransformStream
+- createWritableStream
+- dequeueValue
+- desiredSize
+- enqueue
+- enqueueValueWithSize
+- extractHighWaterMark
+- extractHighWaterMarkFromQueuingStrategyInit
+- extractSizeAlgorithm
+- forEachWrapper
+- getUserMediaShim
+- initializeByteLengthQueuingStrategy
+- initializeCompressionStream
+- initializeCountQueuingStrategy
+- initializeDecompressionStream
+- initializeReadableStreamDefaultController
+- initializeReadableStreamDefaultReader
+- initializeTextDecoderStream
+- initializeTextEncoderStream
+- initializeTransformStream
+- initializeTransformStreamDefaultController
+- initializeWritableStreamDefaultController
+- initializeWritableStreamSlots
+- injectModule
+- isCloseSentinel
+- isReadableStream
+- isReadableStreamDefaultController
+- isReadableStreamDefaultReader
+- isReadableStreamDisturbed
+- isReadableStreamLocked
+- isTransformStream
+- isTransformStreamDefaultController
+- isWritableStream
+- isWritableStreamDefaultWriter
+- isWritableStreamLocked
+- newQueue
+- peekQueueValue
+- privateInitializeReadableStreamDefaultController
+- promiseInvokeOrFallbackOrNoop
+- promiseInvokeOrNoop
+- promiseInvokeOrNoopMethod
+- promiseInvokeOrNoopMethodNoCatch
+- promiseInvokeOrNoopNoCatch
+- readableStreamAddReadRequest
+- readableStreamCancel
+- readableStreamClose
+- readableStreamDefaultControllerCallPullIfNeeded
+- readableStreamDefaultControllerCanCloseOrEnqueue
+- readableStreamDefaultControllerCancel
+- readableStreamDefaultControllerClose
+- readableStreamDefaultControllerEnqueue
+- readableStreamDefaultControllerError
+- readableStreamDefaultControllerGetDesiredSize
+- readableStreamDefaultControllerPull
+- readableStreamDefaultControllerShouldCallPull
+- readableStreamDefaultReaderCancelForBindings
+- readableStreamDefaultReaderClosedForBindings
+- readableStreamDefaultReaderClosedPromise
+- readableStreamDefaultReaderErrorReadRequests
+- readableStreamDefaultReaderRead
+- readableStreamDefaultReaderReadForBindings
+- readableStreamDefaultReaderRelease
+- readableStreamDefaultReaderReleaseLockForBindings
+- readableStreamError
+- readableStreamFulfillReadRequest
+- readableStreamReaderGenericCancel
+- readableStreamReaderGenericInitialize
+- readableStreamReaderGenericRelease
+- readableStreamState
+- readableStreamStoredError
+- readableStreamTee
+- readableStreamTeeBranch1CancelFunction
+- readableStreamTeeBranch2CancelFunction
+- readableStreamTeePullFunction
+- releaseLock
+- resetQueue
+- setUpTransformStreamDefaultController
+- setUpTransformStreamDefaultControllerFromTransformer
+- setUpWritableStreamDefaultController
+- setUpWritableStreamDefaultControllerFromUnderlyingSink
+- setUpWritableStreamDefaultWriter
+- setupReadableStreamDefaultController
+- shieldingPromiseResolve
+- terminate
+- toDictionary
+- transformStreamDefaultControllerClearAlgorithms
+- transformStreamDefaultControllerEnqueue
+- transformStreamDefaultControllerError
+- transformStreamDefaultControllerPerformTransform
+- transformStreamDefaultControllerTerminate
+- transformStreamDefaultSinkAbortAlgorithm
+- transformStreamDefaultSinkCloseAlgorithm
+- transformStreamDefaultSinkWriteAlgorithm
+- transformStreamDefaultSourcePullAlgorithm
+- transformStreamError
+- transformStreamErrorWritableAndUnblockWrite
+- transformStreamSetBackpressure
+- validateAndNormalizeQueuingStrategy
+- writableStreamAbort
+- writableStreamAbortForBindings
+- writableStreamAddWriteRequest
+- writableStreamClose
+- writableStreamCloseForBindings
+- writableStreamCloseIfPossible
+- writableStreamCloseQueuedOrInFlight
+- writableStreamDealWithRejection
+- writableStreamDefaultControllerAdvanceQueueIfNeeded
+- writableStreamDefaultControllerClearAlgorithms
+- writableStreamDefaultControllerClose
+- writableStreamDefaultControllerError
+- writableStreamDefaultControllerErrorIfNeeded
+- writableStreamDefaultControllerGetBackpressure
+- writableStreamDefaultControllerGetChunkSize
+- writableStreamDefaultControllerGetDesiredSize
+- writableStreamDefaultControllerProcessClose
+- writableStreamDefaultControllerProcessWrite
+- writableStreamDefaultControllerWrite
+- writableStreamDefaultWriterAbort
+- writableStreamDefaultWriterAbortForBindings
+- writableStreamDefaultWriterClose
+- writableStreamDefaultWriterCloseForBindings
+- writableStreamDefaultWriterCloseWithErrorPropagation
+- writableStreamDefaultWriterClosedForBindings
+- writableStreamDefaultWriterClosedPromise
+- writableStreamDefaultWriterDesiredSizeForBindings
+- writableStreamDefaultWriterEnsureClosedPromiseRejected
+- writableStreamDefaultWriterEnsureReadyPromiseRejected
+- writableStreamDefaultWriterGetDesiredSize
+- writableStreamDefaultWriterReadyForBindings
+- writableStreamDefaultWriterReadyPromise
+- writableStreamDefaultWriterRelease
+- writableStreamDefaultWriterReleaseLockForBindings
+- writableStreamDefaultWriterWrite
+- writableStreamDefaultWriterWriteForBindings
+- writableStreamErrorIfPossible
+- writableStreamFinishErroring
+- writableStreamFinishInFlightClose
+- writableStreamFinishInFlightCloseWithError
+- writableStreamFinishInFlightWrite
+- writableStreamFinishInFlightWriteWithError
+- writableStreamHasOperationMarkedInFlight
+- writableStreamMarkCloseRequestInFlight
+- writableStreamMarkFirstWriteRequestInFlight
+- writableStreamRejectCloseAndClosedPromiseIfNeeded
+- writableStreamStartErroring
+- writableStreamState
+- writableStreamStoredError
+- writableStreamUpdateBackpressure
+
+# WebCore: common atom strings
+- all
+- any
+- string: "application/xhtml+xml"
+  name: applicationXHTMLContentType
+- string: "application/xml"
+  name: applicationXMLContentType
+- string: "application/octet-stream"
+  name: applicationOctetStream
+- auto
+- captions
+- closerequest
+- commentary
+- string: "text/css"
+  name: cssContentType
+- email
+- hint
+- string: "image/svg+xml"
+  name: imageSVGContentType
+- manual
+- none
+- off
+- on
+- string: "picker(select)"
+  name: pickerSelect
+- string: "plaintext-only"
+  name: plaintextOnly
+- print
+- reset
+- screen
+- string: "*"
+  name: star
+- submit
+- subtitles
+- tel
+- text
+- string: "text/html"
+  name: textHTMLContentType
+- string: "text/plain"
+  name: textPlainContentType
+- string: "text/xml"
+  name: textXMLContentType
+- xml
+- xmlns
+
+# WebCore: initiator types
+- css
+- eventsource
+- icon
+- ping
+- xmlhttprequest
+
+# WebCore: additional JavaScript property names
+- pageScaleFactor
+- usesLTRUserInterfaceLayoutDirection
+- maximumRightContainerButtonCountOverride
+- hidePlaybackRates
+- internals
+
+# WebCore: atom strings
+- string: "--icon-size"
+  name: attachmentIconSizeCustomProperty
+- string: "--progress"
+  name: attachmentProgressCustomProperty
+- string: "--style-range-operand"
+  name: styleRangeOperandCustomProperty
+- CSS
+- Down
+- Left
+- OK
+- Right
+- Up
+- XML
+- allEvents
+- string: "always-on"
+  name: alwaysOn
+- string: "annotation-xml"
+  name: annotationXML
+- annotationHighlightKey
+- ar
+- ascending
+- assertive
+- string: "attachment-action"
+  name: attachmentAction
+- string: "attachment-background"
+  name: attachmentBackground
+- string: "attachment-can-save"
+  name: attachmentCanSave
+- string: "attachment-complete"
+  name: attachmentComplete
+- string: "attachment-container"
+  name: attachmentContainer
+- string: "attachment-downloading"
+  name: attachmentDownloading
+- string: "attachment-has-selection"
+  name: attachmentHasSelection
+- string: "attachment-icon"
+  name: attachmentIcon
+- string: "attachment-icon-pop"
+  name: attachmentIconPop
+- string: "attachment-icon-scale"
+  name: attachmentIconScale
+- string: "attachment-idle"
+  name: attachmentIdle
+- string: "attachment-indeterminate"
+  name: attachmentIndeterminate
+- string: "attachment-information-area"
+  name: attachmentInformationArea
+- string: "attachment-information-block"
+  name: attachmentInformationBlock
+- string: "attachment-placeholder"
+  name: attachmentPlaceholder
+- string: "attachment-pressed-overlay"
+  name: attachmentPressedOverlay
+- string: "attachment-preview-area"
+  name: attachmentPreviewArea
+- string: "attachment-progress"
+  name: attachmentProgress
+- string: "attachment-progress-action"
+  name: attachmentProgressAction
+- string: "attachment-progress-action-entrance"
+  name: attachmentProgressActionEntrance
+- string: "attachment-progress-action-pulse"
+  name: attachmentProgressActionPulse
+- string: "attachment-progress-bar"
+  name: attachmentProgressBar
+- string: "attachment-progress-track"
+  name: attachmentProgressTrack
+- string: "attachment-save-area"
+  name: attachmentSaveArea
+- string: "attachment-save-button"
+  name: attachmentSaveButton
+- string: "attachment-save-button-background"
+  name: attachmentSaveButtonBackground
+- string: "attachment-save-button-glyph"
+  name: attachmentSaveButtonGlyph
+- string: "attachment-selection-continues-left"
+  name: attachmentSelectionContinuesLeft
+- string: "attachment-selection-continues-right"
+  name: attachmentSelectionContinuesRight
+- string: "attachment-subtitle"
+  name: attachmentSubtitle
+- string: "attachment-title"
+  name: attachmentTitle
+- string: "attachment-was-indeterminate"
+  name: attachmentWasIndeterminate
+- attributes
+- string: "auto-reverse"
+  name: autoReverse
+- automatic
+- available
+- backward
+- both
+- buttonSlot
+- chapters
+- characterData
+- characters
+- checkbox
+- childList
+- col
+- colgroup
+- color
+- string: "color-profile"
+  name: colorProfile
+- string: "com.apple.itunes"
+  name: comAppleItunes
+- string: "com.apple.quicktime.HLS"
+  name: comAppleQuickTimeHLS
+- string: "com.apple.quicktime.mdta"
+  name: comAppleQuickTimeMdta
+- string: "com.apple.quicktime.udta"
+  name: comAppleQuickTimeUdta
+- date
+- string: "datetime-local"
+  name: datetimeLocal
+- decimal
+- descending
+- dialog
+- discrete
+- drawable
+- ended
+- string: "extends-li"
+  name: extendsLi
+- fax
+- fieldset
+- file
+- forced
+- string: "forced-only"
+  name: forcedOnly
+- freeze
+- string: "fullscreen-auto-hide-duration"
+  name: fullscreenAutoHideDuration
+- string: "fullscreen-inset-bottom"
+  name: fullscreenInsetBottom
+- string: "fullscreen-inset-left"
+  name: fullscreenInsetLeft
+- string: "fullscreen-inset-right"
+  name: fullscreenInsetRight
+- string: "fullscreen-inset-top"
+  name: fullscreenInsetTop
+- grammar
+- grid
+- hidden
+- hide
+- string: "hide-popover"
+  name: hidePopoverCommand
+- home
+- horizontal
+- image
+- string: "image-controls"
+  name: imageControls
+- string: "image-controls-button"
+  name: imageControlsButton
+- string: "image-overlay"
+  name: imageOverlay
+- string: "image-overlay-block"
+  name: imageOverlayBlock
+- string: "image-overlay-data-detector-result"
+  name: imageOverlayDataDetectorResult
+- string: "image-overlay-line"
+  name: imageOverlayLine
+- string: "image-overlay-text"
+  name: imageOverlayText
+- indefinite
+- inherit
+- inline
+- string: "instream-native-video--mobile"
+  name: instreamNativeVideoMobile
+- linear
+- list
+- listBoxSlot
+- listbox
+- ltr
+- string: "main-desc"
+  name: mainDesc
+- string: "media-controls-container"
+  name: mediaControlsContainer
+- menu
+- metadata
+- mixed
+- mobile
+- named
+- string: "navigation-widget-content"
+  name: navigationWidgetContent
+- never
+- noopener
+- noreferrer
+- string: "not-available"
+  name: notAvailable
+- open
+- optgroup
+- string: "org.id3"
+  name: orgId3
+- string: "org.mp4ra"
+  name: orgMp4ra
+- other
+- output
+- paced
+- page
+- pager
+- password
+- playing
+- polite
+- radio
+- range
+- string: "request-close"
+  name: requestCloseCommand
+- row
+- rowgroup
+- rtl
+- string: "safe-area-inset-bottom"
+  name: safeAreaInsetBottom
+- string: "safe-area-inset-left"
+  name: safeAreaInsetLeft
+- string: "safe-area-inset-right"
+  name: safeAreaInsetRight
+- string: "safe-area-inset-top"
+  name: safeAreaInsetTop
+- save
+- scrolling
+- string: "select-multiple"
+  name: selectMultiple
+- string: "select-one"
+  name: selectOne
+- sentences
+- show
+- string: "show-modal"
+  name: showModalCommand
+- string: "show-popover"
+  name: showPopoverCommand
+- string: "spatial-image-controls"
+  name: spatialImageControls
+- string: "spatial-image-controls-button"
+  name: spatialImageControlsButton
+- spelling
+- spinbutton
+- spline
+- step
+- sum
+- summarySlot
+- toggle
+- string: "toggle-popover"
+  name: togglePopoverCommand
+- translation
+- tree
+- up
+- vertical
+- vjs_video_3_html5_api
+- waiting
+- whenNotActive
+- words
+- work
+- string: "x-itunes-inherit-uri-query-component"
+  name: xItunesInheritURIQueryComponent

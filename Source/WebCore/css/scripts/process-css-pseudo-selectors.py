@@ -862,7 +862,8 @@ class CSSSelectorInlinesGenerator:
 
 
 class UserAgentPartsGenerator():
-    def __init__(self, data):
+    def __init__(self, data, atom_strings_map=None):
+        self.atom_strings_map = atom_strings_map or {}
         user_agent_parts = self.filter_data(data)
 
         with open('UserAgentParts.h', 'w') as output_file:
@@ -919,6 +920,8 @@ class UserAgentPartsGenerator():
         writer.newline()
         writer.write('#include <wtf/NeverDestroyed.h>')
         writer.write('#include <wtf/text/AtomString.h>')
+        if self.atom_strings_map:
+            writer.write('#include <wtf/text/AtomStrings.h>')
 
     def write_cpp_functions(self, writer, user_agent_parts):
         for part_name, part_data in user_agent_parts.items():
@@ -928,8 +931,11 @@ class UserAgentPartsGenerator():
             writer.write(f'const AtomString& {part_function_name}()')
             writer.write('{')
             with writer.indent():
-                writer.write(f'static MainThreadNeverDestroyed<const AtomString> {part_function_name}("{part_name}"_s);')
-                writer.write(f'return {part_function_name};')
+                if part_name in self.atom_strings_map:
+                    writer.write(f'return WTF::AtomStrings::staticAtom<{self.atom_strings_map[part_name]}>();')
+                else:
+                    writer.write(f'static MainThreadNeverDestroyed<const AtomString> {part_function_name}("{part_name}"_s);')
+                    writer.write(f'return {part_function_name};')
             writer.write('}')
             if 'conditional' in part_data:
                 writer.write('#endif')
@@ -952,17 +958,23 @@ def main():
     parser.add_argument('--gperf-executable')
     parser.add_argument('--defines')
     parser.add_argument('--defines-file')
+    parser.add_argument('--atom-strings')
     args = parser.parse_args()
 
     input_file = open(args.selectors, 'r', encoding='utf-8')
     input_data = json.load(input_file)
     webcore_defines = merge_defines(args.defines, args.defines_file).split()
 
+    atom_strings_map = {}
+    if args.atom_strings:
+        with open(args.atom_strings, 'r', encoding='utf-8') as atom_strings_file:
+            atom_strings_map = json.load(atom_strings_file)
+
     InputValidator(input_data)
     GPerfGenerator(input_data, args.gperf_executable, webcore_defines)
     CSSSelectorEnumGenerator(input_data)
     CSSSelectorInlinesGenerator(input_data)
-    UserAgentPartsGenerator(input_data['pseudo-elements'])
+    UserAgentPartsGenerator(input_data['pseudo-elements'], atom_strings_map)
 
 
 if __name__ == "__main__":

@@ -803,7 +803,23 @@ namespace WebCore {
     macro(writer) \
     macro(pendingAbortRequest) \
     macro(writeRequests) \
-    WEBCORE_ADDITIONAL_PRIVATE_IDENTIFIERS(macro) \
+
+namespace BuiltinSymbols {
+
+#define DECLARE_WEBCORE_BUILTIN_PRIVATE_NAME_INDEX(name) name##Index,
+enum class PrivateNameIndex : unsigned {
+    WEBCORE_COMMON_PRIVATE_IDENTIFIERS_EACH_PROPERTY_NAME(DECLARE_WEBCORE_BUILTIN_PRIVATE_NAME_INDEX)
+    Count
+};
+#undef DECLARE_WEBCORE_BUILTIN_PRIVATE_NAME_INDEX
+
+extern WEBCORE_EXPORT const std::array<JSC::StaticSymbolIdentifier, static_cast<unsigned>(PrivateNameIndex::Count)> privateNameIdentifiers;
+
+} // namespace BuiltinSymbols
+
+#define DECLARE_WEBCORE_BUILTIN_IDENTIFIER_ACCESSOR(name) \
+    const JSC::Identifier& name##PublicName() const { return JSC::Identifiers::name##Atom(); } \
+    const JSC::Identifier& name##PrivateName() const { return JSC::Identifier::fromStaticSymbol(std::get<static_cast<unsigned>(BuiltinSymbols::PrivateNameIndex::name##Index)>(BuiltinSymbols::privateNameIdentifiers)); }
 
 class WebCoreBuiltinNames {
     WTF_MAKE_NONCOPYABLE(WebCoreBuiltinNames);
@@ -812,14 +828,17 @@ public:
 
     const JSC::BuiltinNames::PrivateNameSet& privateNameSet() const LIFETIME_BOUND { return m_privateNameSet; }
 
-    WEBCORE_COMMON_PRIVATE_IDENTIFIERS_EACH_PROPERTY_NAME(DECLARE_BUILTIN_IDENTIFIER_ACCESSOR)
+    WEBCORE_COMMON_PRIVATE_IDENTIFIERS_EACH_PROPERTY_NAME(DECLARE_WEBCORE_BUILTIN_IDENTIFIER_ACCESSOR)
+    WEBCORE_ADDITIONAL_PRIVATE_IDENTIFIERS(DECLARE_BUILTIN_IDENTIFIER_ACCESSOR)
 
 private:
     friend class WTF::NeverDestroyed<WebCoreBuiltinNames>;
     WebCoreBuiltinNames();
 
     JSC::BuiltinNames::PrivateNameSet m_privateNameSet;
-    WEBCORE_COMMON_PRIVATE_IDENTIFIERS_EACH_PROPERTY_NAME(DECLARE_BUILTIN_NAMES)
+    WEBCORE_ADDITIONAL_PRIVATE_IDENTIFIERS(DECLARE_BUILTIN_NAMES)
 };
+
+#undef DECLARE_WEBCORE_BUILTIN_IDENTIFIER_ACCESSOR
 
 } // namespace WebCore

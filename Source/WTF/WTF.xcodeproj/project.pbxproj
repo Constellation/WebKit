@@ -198,6 +198,21 @@
 		70ECA60D1B02426800449739 /* AtomStringImpl.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 70ECA60A1B02426800449739 /* AtomStringImpl.cpp */; };
 		E3A70D042F0C000100A1B2C3 /* AtomStrings.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E3A70D012F0C000100A1B2C3 /* AtomStrings.cpp */; };
 		E3A70D062F0C000100A1B2C3 /* AtomStrings.yaml in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D022F0C000100A1B2C3 /* AtomStrings.yaml */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D092F0C000100A1B2C3 /* EventNames.json in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D082F0C000100A1B2C3 /* EventNames.json */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D112F0C000100A1B2C3 /* CSSProperties.json in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D102F0C000100A1B2C3 /* CSSProperties.json */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D132F0C000100A1B2C3 /* CSSPseudoSelectors.json in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D122F0C000100A1B2C3 /* CSSPseudoSelectors.json */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D152F0C000100A1B2C3 /* CSSValueKeywords.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D142F0C000100A1B2C3 /* CSSValueKeywords.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D172F0C000100A1B2C3 /* SVGCSSValueKeywords.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D162F0C000100A1B2C3 /* SVGCSSValueKeywords.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D192F0C000100A1B2C3 /* WebKitFontFamilyNames.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D182F0C000100A1B2C3 /* WebKitFontFamilyNames.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D1B2F0C000100A1B2C3 /* HTMLAttributeNames.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D1A2F0C000100A1B2C3 /* HTMLAttributeNames.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D1D2F0C000100A1B2C3 /* HTMLTagNames.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D1C2F0C000100A1B2C3 /* HTMLTagNames.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D1F2F0C000100A1B2C3 /* mathattrs.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D1E2F0C000100A1B2C3 /* mathattrs.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D212F0C000100A1B2C3 /* mathtags.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D202F0C000100A1B2C3 /* mathtags.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D232F0C000100A1B2C3 /* svgattrs.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D222F0C000100A1B2C3 /* svgattrs.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D252F0C000100A1B2C3 /* svgtags.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D242F0C000100A1B2C3 /* svgtags.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D272F0C000100A1B2C3 /* xlinkattrs.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D262F0C000100A1B2C3 /* xlinkattrs.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D292F0C000100A1B2C3 /* xmlattrs.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D282F0C000100A1B2C3 /* xmlattrs.in */; settings = {ATTRIBUTES = (Private, ); }; };
+		E3A70D2B2F0C000100A1B2C3 /* xmlnsattrs.in in Headers */ = {isa = PBXBuildFile; fileRef = E3A70D2A2F0C000100A1B2C3 /* xmlnsattrs.in */; settings = {ATTRIBUTES = (Private, ); }; };
 		70ECA60F1B02426800449739 /* UniquedStringImpl.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 70ECA60E1B02426800449739 /* UniquedStringImpl.cpp */; };
 		7203449B26A6C44C000A5F54 /* MonotonicObjectIdentifier.h in Headers */ = {isa = PBXBuildFile; fileRef = 7203449A26A6C44C000A5F54 /* MonotonicObjectIdentifier.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		7310722B5EF464F16AAE91D7 /* CanBorrow.h in Headers */ = {isa = PBXBuildFile; fileRef = 41036C754D844912316DC00E /* CanBorrow.h */; settings = {ATTRIBUTES = (Private, ); }; };
@@ -1026,15 +1041,31 @@
 			fileType = pattern.proxy;
 			inputFiles = (
 				"$(SRCROOT)/Scripts/GenerateAtomStrings.rb",
+				"$(SRCROOT)/Scripts/EventNames/EventNames.json",
+				"$(SRCROOT)/Scripts/DOMNames/HTMLTagNames.in",
+				"$(SRCROOT)/Scripts/DOMNames/HTMLAttributeNames.in",
+				"$(SRCROOT)/Scripts/DOMNames/svgtags.in",
+				"$(SRCROOT)/Scripts/DOMNames/svgattrs.in",
+				"$(SRCROOT)/Scripts/DOMNames/xlinkattrs.in",
+				"$(SRCROOT)/Scripts/DOMNames/mathtags.in",
+				"$(SRCROOT)/Scripts/DOMNames/mathattrs.in",
+				"$(SRCROOT)/Scripts/DOMNames/xmlattrs.in",
+				"$(SRCROOT)/Scripts/DOMNames/xmlnsattrs.in",
+				"$(SRCROOT)/Scripts/CSS/WebKitFontFamilyNames.in",
+				"$(SRCROOT)/Scripts/CSS/CSSPseudoSelectors.json",
+				"$(SRCROOT)/Scripts/CSS/CSSProperties.json",
+				"$(SRCROOT)/Scripts/CSS/CSSValueKeywords.in",
+				"$(SRCROOT)/Scripts/CSS/SVGCSSValueKeywords.in",
 			);
 			isEditable = 1;
 			name = "Generate Atom Strings";
 			outputFiles = (
 				"$(HEADER_OUTPUT_DIR)/text/AtomStrings.h",
 				"$(DERIVED_FILE_DIR)/AtomStringsData.h",
+				"$(HEADER_OUTPUT_DIR)/Scripts/AtomStrings.json",
 			);
 			runOncePerArchitecture = 0;
-			script = "mkdir -p \"$(dirname \"${SCRIPT_OUTPUT_FILE_0}\")\" \"$(dirname \"${SCRIPT_OUTPUT_FILE_1}\")\"\n/usr/bin/env ruby \"${SCRIPT_INPUT_FILE_0}\" --input \"${INPUT_FILE_PATH}\" --header \"${SCRIPT_OUTPUT_FILE_0}\" --data \"${SCRIPT_OUTPUT_FILE_1}\"\n";
+			script = "mkdir -p \"$(dirname \"${SCRIPT_OUTPUT_FILE_0}\")\" \"$(dirname \"${SCRIPT_OUTPUT_FILE_1}\")\" \"$(dirname \"${SCRIPT_OUTPUT_FILE_2}\")\"\n/usr/bin/env ruby \"${SCRIPT_INPUT_FILE_0}\" --input \"${INPUT_FILE_PATH}\" --event-names \"${SCRIPT_INPUT_FILE_1}\" --dom-names \"${SCRIPT_INPUT_FILE_2}\" --dom-names \"${SCRIPT_INPUT_FILE_3}\" --dom-names \"${SCRIPT_INPUT_FILE_4}\" --dom-names \"${SCRIPT_INPUT_FILE_5}\" --dom-names \"${SCRIPT_INPUT_FILE_6}\" --dom-names \"${SCRIPT_INPUT_FILE_7}\" --dom-names \"${SCRIPT_INPUT_FILE_8}\" --dom-names \"${SCRIPT_INPUT_FILE_9}\" --dom-names \"${SCRIPT_INPUT_FILE_10}\" --font-names \"${SCRIPT_INPUT_FILE_11}\" --css-pseudo-selectors \"${SCRIPT_INPUT_FILE_12}\" --css-properties \"${SCRIPT_INPUT_FILE_13}\" --css-values \"${SCRIPT_INPUT_FILE_14}\" --css-values \"${SCRIPT_INPUT_FILE_15}\" --header \"${SCRIPT_OUTPUT_FILE_0}\" --data \"${SCRIPT_OUTPUT_FILE_1}\" --map \"${SCRIPT_OUTPUT_FILE_2}\"\n";
 		};
 		147572882CCD82170027BA8F /* PBXBuildRule */ = {
 			isa = PBXBuildRule;
@@ -1522,6 +1553,21 @@
 		E3A70D012F0C000100A1B2C3 /* AtomStrings.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AtomStrings.cpp; sourceTree = "<group>"; };
 		E3A70D022F0C000100A1B2C3 /* AtomStrings.yaml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.yaml; path = AtomStrings.yaml; sourceTree = "<group>"; };
 		E3A70D032F0C000100A1B2C3 /* GenerateAtomStrings.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = GenerateAtomStrings.rb; sourceTree = "<group>"; };
+		E3A70D082F0C000100A1B2C3 /* EventNames.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = EventNames.json; sourceTree = "<group>"; };
+		E3A70D102F0C000100A1B2C3 /* CSSProperties.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = CSSProperties.json; sourceTree = "<group>"; };
+		E3A70D122F0C000100A1B2C3 /* CSSPseudoSelectors.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = CSSPseudoSelectors.json; sourceTree = "<group>"; };
+		E3A70D142F0C000100A1B2C3 /* CSSValueKeywords.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CSSValueKeywords.in; sourceTree = "<group>"; };
+		E3A70D162F0C000100A1B2C3 /* SVGCSSValueKeywords.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SVGCSSValueKeywords.in; sourceTree = "<group>"; };
+		E3A70D182F0C000100A1B2C3 /* WebKitFontFamilyNames.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = WebKitFontFamilyNames.in; sourceTree = "<group>"; };
+		E3A70D1A2F0C000100A1B2C3 /* HTMLAttributeNames.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = HTMLAttributeNames.in; sourceTree = "<group>"; };
+		E3A70D1C2F0C000100A1B2C3 /* HTMLTagNames.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = HTMLTagNames.in; sourceTree = "<group>"; };
+		E3A70D1E2F0C000100A1B2C3 /* mathattrs.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = mathattrs.in; sourceTree = "<group>"; };
+		E3A70D202F0C000100A1B2C3 /* mathtags.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = mathtags.in; sourceTree = "<group>"; };
+		E3A70D222F0C000100A1B2C3 /* svgattrs.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = svgattrs.in; sourceTree = "<group>"; };
+		E3A70D242F0C000100A1B2C3 /* svgtags.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = svgtags.in; sourceTree = "<group>"; };
+		E3A70D262F0C000100A1B2C3 /* xlinkattrs.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = xlinkattrs.in; sourceTree = "<group>"; };
+		E3A70D282F0C000100A1B2C3 /* xmlattrs.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = xmlattrs.in; sourceTree = "<group>"; };
+		E3A70D2A2F0C000100A1B2C3 /* xmlnsattrs.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = xmlnsattrs.in; sourceTree = "<group>"; };
 		70ECA60B1B02426800449739 /* SymbolImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SymbolImpl.h; sourceTree = "<group>"; };
 		70ECA60C1B02426800449739 /* UniquedStringImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UniquedStringImpl.h; sourceTree = "<group>"; };
 		70ECA60E1B02426800449739 /* UniquedStringImpl.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = UniquedStringImpl.cpp; sourceTree = "<group>"; };
@@ -3135,6 +3181,9 @@
 		DD3DC9FF27A4E176007E5B61 /* Scripts */ = {
 			isa = PBXGroup;
 			children = (
+				E3A70D2C2F0C000100A1B2C3 /* CSS */,
+				E3A70D2D2F0C000100A1B2C3 /* DOMNames */,
+				E3A70D0A2F0C000100A1B2C3 /* EventNames */,
 				DD9C67FB2D70243000D4BEC7 /* generate-platform-args */,
 				0705994B2EE6497300BF2459 /* modules-verifier */,
 				DD3DCA0027A4E176007E5B61 /* Preferences */,
@@ -3147,6 +3196,42 @@
 				DD3DCA0727A4E176007E5B61 /* GenerateSecurityFlags.rb */,
 			);
 			path = Scripts;
+			sourceTree = "<group>";
+		};
+		E3A70D0A2F0C000100A1B2C3 /* EventNames */ = {
+			isa = PBXGroup;
+			children = (
+				E3A70D082F0C000100A1B2C3 /* EventNames.json */,
+			);
+			path = EventNames;
+			sourceTree = "<group>";
+		};
+		E3A70D2C2F0C000100A1B2C3 /* CSS */ = {
+			isa = PBXGroup;
+			children = (
+				E3A70D102F0C000100A1B2C3 /* CSSProperties.json */,
+				E3A70D122F0C000100A1B2C3 /* CSSPseudoSelectors.json */,
+				E3A70D142F0C000100A1B2C3 /* CSSValueKeywords.in */,
+				E3A70D162F0C000100A1B2C3 /* SVGCSSValueKeywords.in */,
+				E3A70D182F0C000100A1B2C3 /* WebKitFontFamilyNames.in */,
+			);
+			path = CSS;
+			sourceTree = "<group>";
+		};
+		E3A70D2D2F0C000100A1B2C3 /* DOMNames */ = {
+			isa = PBXGroup;
+			children = (
+				E3A70D1A2F0C000100A1B2C3 /* HTMLAttributeNames.in */,
+				E3A70D1C2F0C000100A1B2C3 /* HTMLTagNames.in */,
+				E3A70D1E2F0C000100A1B2C3 /* mathattrs.in */,
+				E3A70D202F0C000100A1B2C3 /* mathtags.in */,
+				E3A70D222F0C000100A1B2C3 /* svgattrs.in */,
+				E3A70D242F0C000100A1B2C3 /* svgtags.in */,
+				E3A70D262F0C000100A1B2C3 /* xlinkattrs.in */,
+				E3A70D282F0C000100A1B2C3 /* xmlattrs.in */,
+				E3A70D2A2F0C000100A1B2C3 /* xmlnsattrs.in */,
+			);
+			path = DOMNames;
 			sourceTree = "<group>";
 		};
 		DD3DCA0027A4E176007E5B61 /* Preferences */ = {
@@ -3655,6 +3740,9 @@
 				DD3DC88727A4BF8E007E5B61 /* CrossThreadTaskHandler.h in Headers */,
 				DD3DC8FC27A4BF8E007E5B61 /* CryptographicallyRandomNumber.h in Headers */,
 				DD3DC8B727A4BF8E007E5B61 /* CryptographicUtilities.h in Headers */,
+				E3A70D112F0C000100A1B2C3 /* CSSProperties.json in Headers */,
+				E3A70D132F0C000100A1B2C3 /* CSSPseudoSelectors.json in Headers */,
+				E3A70D152F0C000100A1B2C3 /* CSSValueKeywords.in in Headers */,
 				DDF307E127C086DF006A526F /* CString.h in Headers */,
 				463CCFBF2B251D78009AB04E /* CurrentThread.h in Headers */,
 				4C7D2A1E2F00000000DA0002 /* DarwinExtras.h in Headers */,
@@ -3684,6 +3772,7 @@
 				DD3DC88C27A4BF8E007E5B61 /* EnumTraits.h in Headers */,
 				BB0000000000000000000002 /* EscapableByteSpan.h in Headers */,
 				93853DD328755A6C00FF4E2B /* EscapedFormsForJSON.h in Headers */,
+				E3A70D092F0C000100A1B2C3 /* EventNames.json in Headers */,
 				DD3DC8FB27A4BF8E007E5B61 /* ExperimentalFeatureNames.h in Headers */,
 				DD3DC97327A4BF8E007E5B61 /* ExportMacros.h in Headers */,
 				DDF307C827C086DF006A526F /* ExternalStringImpl.h in Headers */,
@@ -3735,6 +3824,8 @@
 				DD3DC90127A4BF8E007E5B61 /* HashTable.h in Headers */,
 				DD3DC8B827A4BF8E007E5B61 /* HashTraits.h in Headers */,
 				DD3DC8B527A4BF8E007E5B61 /* HexNumber.h in Headers */,
+				E3A70D1B2F0C000100A1B2C3 /* HTMLAttributeNames.in in Headers */,
+				E3A70D1D2F0C000100A1B2C3 /* HTMLTagNames.in in Headers */,
 				DDF307EF27C086EA006A526F /* ICUHelpers.h in Headers */,
 				DD3DC94F27A4BF8E007E5B61 /* Identified.h in Headers */,
 				DDF3078527C086CD006A526F /* ieee.h in Headers */,
@@ -3807,7 +3898,9 @@
 				465005D82CD2840A00950C5F /* MallocSpan.h in Headers */,
 				46A6D0DA2D8A168400FC76C8 /* MappedFileData.h in Headers */,
 				DD3DC89727A4BF8E007E5B61 /* Markable.h in Headers */,
+				E3A70D1F2F0C000100A1B2C3 /* mathattrs.in in Headers */,
 				DD3DC89427A4BF8E007E5B61 /* MathExtras.h in Headers */,
+				E3A70D212F0C000100A1B2C3 /* mathtags.in in Headers */,
 				DD3DC96A27A4BF8E007E5B61 /* MediaTime.h in Headers */,
 				231829062EF0B0D00078588C /* MemoryDump.h in Headers */,
 				DD3DC8D227A4BF8E007E5B61 /* MemoryFootprint.h in Headers */,
@@ -4031,6 +4124,9 @@
 				FF8CB4012A88C0D3004AF498 /* SuperFastHash.h in Headers */,
 				DD3DC89A27A4BF8E007E5B61 /* SuspendableWorkQueue.h in Headers */,
 				E396C11E2BE885D9000CBAE1 /* sve.h in Headers */,
+				E3A70D232F0C000100A1B2C3 /* svgattrs.in in Headers */,
+				E3A70D172F0C000100A1B2C3 /* SVGCSSValueKeywords.in in Headers */,
+				E3A70D252F0C000100A1B2C3 /* svgtags.in in Headers */,
 				9758E8F02DDCA639004434FD /* SwiftBridging.h in Headers */,
 				DDF307DA27C086DF006A526F /* SymbolImpl.h in Headers */,
 				DDF307EC27C086DF006A526F /* SymbolRegistry.h in Headers */,
@@ -4130,6 +4226,7 @@
 				DD3DC88A27A4BF8E007E5B61 /* WeakRandomNumber.h in Headers */,
 				4606FEE72B1E901800D704F1 /* WeakRef.h in Headers */,
 				DDF3073B27C086CD006A526F /* WebCoreThread.h in Headers */,
+				E3A70D192F0C000100A1B2C3 /* WebKitFontFamilyNames.in in Headers */,
 				260A79A260060345C45191CE /* WebKitReasonCode.h in Headers */,
 				DD4901EA27B4748A00D7E50D /* WindowsExtras.h in Headers */,
 				DD3DC8AE27A4BF8E007E5B61 /* WordLock.h in Headers */,
@@ -4139,6 +4236,9 @@
 				E36BA9DF29E275DB00300057 /* WTFProcess.h in Headers */,
 				DD3DC97D27A4BF8E007E5B61 /* WTFSemaphore.h in Headers */,
 				DDF307C227C086DF006A526F /* WTFString.h in Headers */,
+				E3A70D272F0C000100A1B2C3 /* xlinkattrs.in in Headers */,
+				E3A70D292F0C000100A1B2C3 /* xmlattrs.in in Headers */,
+				E3A70D2B2F0C000100A1B2C3 /* xmlnsattrs.in in Headers */,
 				44235FF72D76449300F4A6CB /* XPCExtras.h in Headers */,
 				46BD41CA2EC723B2002ED70B /* XPCObjectPtr.h in Headers */,
 				DDF306EA27C08654006A526F /* XPCSPI.h in Headers */,

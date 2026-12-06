@@ -41,6 +41,7 @@ use File::Path;
 use File::Spec;
 use IO::File;
 use InFilesParser;
+use JSON::PP;
 
 sub readElements($$);
 sub readAttrs($$);
@@ -49,6 +50,8 @@ my $printFactory = 0;
 my $printEnum = "";
 my $printWrapperFactory = 0;
 my $fontNamesIn = "";
+my $atomStringsMapPath = "";
+my %atomStringsMap = ();
 my @elementsFiles = ();
 my @attrsFiles = ();
 my $outputDir = ".";
@@ -80,8 +83,18 @@ GetOptions(
     'outputDir=s' => \$outputDir,
     'wrapperFactory' => \$printWrapperFactory,
     'fonts=s' => \$fontNamesIn,
-    'enum=s' => \$printEnum
+    'enum=s' => \$printEnum,
+    'atom-strings=s' => \$atomStringsMapPath
 );
+
+if (length($atomStringsMapPath)) {
+    open my $atomFh, '<:raw', $atomStringsMapPath or die "Failed to open file: $atomStringsMapPath";
+    local $/;
+    my $jsonText = <$atomFh>;
+    close $atomFh;
+    my $decoded = JSON::PP->new->utf8->decode($jsonText);
+    %atomStringsMap = %$decoded;
+}
 
 mkpath($outputDir);
 
@@ -134,9 +147,15 @@ END
     open F, ">$source" or die "Unable to open $source for writing.";
 
     printLicenseHeader($F);
-    printCppHead($F, "CSS", $familyNamesFileBase, "", "WTF");
+    my $extraFontIncludes = %atomStringsMap ? "#include <wtf/text/AtomStrings.h>\n" : "";
+    printCppHead($F, "CSS", $familyNamesFileBase, $extraFontIncludes, "WTF");
 
-    print F StaticString::GenerateStrings(\%parameters);
+    my %fallbackFontParameters = ();
+    for my $name (keys %parameters) {
+        $fallbackFontParameters{$name} = $parameters{$name} unless exists $atomStringsMap{$parameters{$name}};
+    }
+
+    print F StaticString::GenerateStrings(\%fallbackFontParameters) if %fallbackFontParameters;
 
     print F "LazyNeverDestroyed<FamilyNamesList<const StaticStringImpl*, ", scalar(keys %parameters), ">> familyNamesData;\n";
     print F "MainThreadLazyNeverDestroyed<FamilyNamesList<AtomStringImpl*, ", scalar(keys %parameters), ">> familyNames;\n\n";
@@ -146,16 +165,24 @@ END
     printInit($F, 0);
 
     print F "\n";
-    print F StaticString::GenerateStringAsserts(\%parameters);
+    print F StaticString::GenerateStringAsserts(\%fallbackFontParameters) if %fallbackFontParameters;
 
     print F "    familyNamesData.construct();\n";
     for my $name (sort keys %parameters) {
-        print F "    familyNamesData->append(&${name}Data);\n";
+        if (exists $atomStringsMap{$parameters{$name}}) {
+            print F "    familyNamesData->append(WTF::AtomStrings::data.atoms[$atomStringsMap{$parameters{$name}}].m_pointer);\n";
+        } else {
+            print F "    familyNamesData->append(&${name}Data);\n";
+        }
     }
 
     print F "\n";
     for my $name (sort keys %parameters) {
-        print F "    ${name}.construct(${name}Data);\n";
+        if (exists $atomStringsMap{$parameters{$name}}) {
+            print F "    ${name}.construct(WTF::AtomStrings::staticAtom<$atomStringsMap{$parameters{$name}}>());\n";
+        } else {
+            print F "    ${name}.construct(${name}Data);\n";
+        }
     }
 
     print F "\n";
@@ -882,18 +909,34 @@ sub byElementThenAttrNameOrder
     die "not found";
 } 
 
+sub allTagNamesInAtomStrings
+{
+    return 0 unless %atomStringsMap;
+    for my $elementKey (keys %allElements) {
+        return 0 unless exists $atomStringsMap{$allElements{$elementKey}{localName}};
+        if ($allElements{$elementKey}{unadjustedTagEnumValue} ne "") {
+            return 0 unless exists $atomStringsMap{$allElements{$elementKey}{parsedTagName}};
+        }
+    }
+    return 1;
+}
+
 sub printTagNameHeaderFile
 {
-    my ($headerPath) = shift;
+    my $headerPath = shift;
     my $F;
     open F, ">$headerPath";
+
+    my $useStaticAtoms = allTagNamesInAtomStrings();
 
     printLicenseHeader($F);
     print F "#pragma once\n";
     print F "\n";
+    print F "#include <limits>\n" if $useStaticAtoms;
     print F "#include <wtf/EnumeratedArray.h>\n";
-    print F "#include <wtf/NeverDestroyed.h>\n";
+    print F "#include <wtf/NeverDestroyed.h>\n" unless $useStaticAtoms;
     print F "#include <wtf/text/AtomString.h>\n";
+    print F "#include <wtf/text/AtomStrings.h>\n" if $useStaticAtoms;
     print F "\n";
     print F "namespace WebCore {\n";
     print F "\n";
@@ -903,6 +946,7 @@ sub printTagNameHeaderFile
     print F "    Unknown,\n";
 
     my %handledTags = ();
+    my @orderedTagStrings = ();
     my $previousCppNamespace = "";
     my $seenMultiNamespaceTags = 0;
     for my $elementKey (sort byElementNameOrder keys %allElements) {
@@ -922,6 +966,7 @@ sub printTagNameHeaderFile
         print F $sectionComment;
         print F "    $tagEnumValue,$inlineComment\n";
 
+        push @orderedTagStrings, $localName;
         $seenMultiNamespaceTags = 1 if elementCount($localName) > 1;
         $previousCppNamespace = $allElements{$elementKey}{cppNamespace};
         $handledTags{$identifier} = 1;
@@ -934,6 +979,7 @@ sub printTagNameHeaderFile
     for my $elementKey (sort byElementNameOrder keys %allElements) {
         next if $allElements{$elementKey}{unadjustedTagEnumValue} eq "";
         print F "    $allElements{$elementKey}{unadjustedTagEnumValue},\n";
+        push @orderedTagStrings, $allElements{$elementKey}{parsedTagName};
         $namespacesWithTagsRequiringAdjustment{$allElements{$elementKey}{namespace}} = 1;
     }
 
@@ -947,7 +993,18 @@ sub printTagNameHeaderFile
     }
 
     print F "inline constexpr auto lastTagNameEnumValue = TagName::$lastTagEnumValue;\n";
-    print F "inline LazyNeverDestroyed<EnumeratedArray<TagName, AtomString, lastTagNameEnumValue>> tagNameStrings;\n";
+    if ($useStaticAtoms) {
+        print F "static_assert(WTF::AtomStrings::count < std::numeric_limits<uint16_t>::max(), \"Static atom index should fit into uint16_t.\");\n";
+        print F "inline constexpr uint16_t unknownTagNameAtomIndex = std::numeric_limits<uint16_t>::max();\n";
+        print F "inline constexpr EnumeratedArray<TagName, uint16_t, lastTagNameEnumValue> tagNameAtomIndices { {\n";
+        print F "    unknownTagNameAtomIndex,\n";
+        for my $tagString (@orderedTagStrings) {
+            print F "    $atomStringsMap{$tagString},\n";
+        }
+        print F "} };\n";
+    } else {
+        print F "inline LazyNeverDestroyed<EnumeratedArray<TagName, AtomString, lastTagNameEnumValue>> tagNameStrings;\n";
+    }
     print F "\n";
     print F "WEBCORE_EXPORT void initializeTagNameStrings();\n";
     print F "TagName findTagName(std::span<const char16_t>);\n";
@@ -960,7 +1017,12 @@ sub printTagNameHeaderFile
     print F "\n";
     print F "inline const AtomString& tagNameAsString(TagName tagName)\n";
     print F "{\n";
-    print F "    return tagNameStrings.get()[tagName];\n";
+    if ($useStaticAtoms) {
+        print F "    auto atomIndex = tagNameAtomIndices[tagName];\n";
+        print F "    return atomIndex == unknownTagNameAtomIndex ? nullAtom() : WTF::AtomStrings::staticAtom(atomIndex);\n";
+    } else {
+        print F "    return tagNameStrings.get()[tagName];\n";
+    }
     print F "}\n";
     print F "\n";
     for my $namespace (sort keys %namespacesWithTagsRequiringAdjustment) {
@@ -988,41 +1050,47 @@ sub printTagNameCppFile
     my $F;
     open F, ">$cppPath";
 
+    my $useStaticAtoms = allTagNamesInAtomStrings();
+
     printLicenseHeader($F);
     print F "#include \"config.h\"\n";
     print F "#include \"TagName.h\"\n";
     print F "\n";
-    for my $namespace (sort keys %allCppNamespaces) {
-        print F "#include \"${namespace}Names.h\"\n";
+    if (!$useStaticAtoms) {
+        for my $namespace (sort keys %allCppNamespaces) {
+            print F "#include \"${namespace}Names.h\"\n";
+        }
     }
     print F "#include <wtf/text/FastCharacterComparison.h>\n";
     print F "\n";
     print F "namespace WebCore {\n";
     print F "\n";
     print F "void initializeTagNameStrings() {\n";
-    print F "    static bool initialized = false;\n";
-    print F "    if (std::exchange(initialized, true))\n";
-    print F "        return;\n";
-    print F "\n";
-    print F "    tagNameStrings.construct();\n";
-    print F "    auto& strings = tagNameStrings.get();\n";
-    print F "\n";
-    print F "    // Initialize tag name strings from QualifiedName objects\n";
-    my %handledTags = ();
-    for my $elementKey (sort byElementNameOrder keys %allElements) {
-        my $cppNamespace = $allElements{$elementKey}{cppNamespace};
-        my $identifier = $allElements{$elementKey}{identifier};
-        my $tagEnumValue = $allElements{$elementKey}{tagEnumValue};
-        next if $handledTags{$identifier};
-        $handledTags{$identifier} = 1;
-        print F "    strings[TagName::$tagEnumValue] = ${cppNamespace}Names::${identifier}Tag->localName();\n";
-    }
-    print F "\n";
-    print F "    // Initialize unadjusted tag names\n";
-    for my $elementKey (sort byElementNameOrder keys %allElements) {
-        next if $allElements{$elementKey}{unadjustedTagEnumValue} eq "";
-        my $unadjustedTagEnumValue = $allElements{$elementKey}{unadjustedTagEnumValue};
-        print F "    strings[TagName::$unadjustedTagEnumValue] = \"$allElements{$elementKey}{parsedTagName}\"_s;\n";
+    if (!$useStaticAtoms) {
+        print F "    static bool initialized = false;\n";
+        print F "    if (std::exchange(initialized, true))\n";
+        print F "        return;\n";
+        print F "\n";
+        print F "    tagNameStrings.construct();\n";
+        print F "    auto& strings = tagNameStrings.get();\n";
+        print F "\n";
+        print F "    // Initialize tag name strings from QualifiedName objects\n";
+        my %handledTags = ();
+        for my $elementKey (sort byElementNameOrder keys %allElements) {
+            my $cppNamespace = $allElements{$elementKey}{cppNamespace};
+            my $identifier = $allElements{$elementKey}{identifier};
+            my $tagEnumValue = $allElements{$elementKey}{tagEnumValue};
+            next if $handledTags{$identifier};
+            $handledTags{$identifier} = 1;
+            print F "    strings[TagName::$tagEnumValue] = ${cppNamespace}Names::${identifier}Tag->localName();\n";
+        }
+        print F "\n";
+        print F "    // Initialize unadjusted tag names\n";
+        for my $elementKey (sort byElementNameOrder keys %allElements) {
+            next if $allElements{$elementKey}{unadjustedTagEnumValue} eq "";
+            my $unadjustedTagEnumValue = $allElements{$elementKey}{unadjustedTagEnumValue};
+            print F "    strings[TagName::$unadjustedTagEnumValue] = \"$allElements{$elementKey}{parsedTagName}\"_s;\n";
+        }
     }
     print F "}\n";
     print F "\n";
@@ -1506,11 +1574,13 @@ sub printNamesCppFile
     open F, ">$cppPath";
 
     printLicenseHeader($F);
-    printCppHead($F, "DOM", $parameters{namespace}, <<END, "WebCore");
+    my $extraIncludes = <<END;
 #include "Namespace.h"
 #include "NodeName.h"
 #include <array>
 END
+    $extraIncludes .= "#include <wtf/text/AtomStrings.h>\n" if %atomStringsMap;
+    printCppHead($F, "DOM", $parameters{namespace}, $extraIncludes, "WebCore");
 
     my $lowercaseNamespacePrefix = lc($parameters{namespacePrefix});
 
@@ -1524,7 +1594,12 @@ END
         $allStrings{$allAttrs{$attrKey}{identifier}} = $allAttrs{$attrKey}{localName};
     }
 
-    print F StaticString::GenerateStrings(\%allStrings);
+    my %fallbackStrings = ();
+    for my $identifier (keys %allStrings) {
+        $fallbackStrings{$identifier} = $allStrings{$identifier} unless exists $atomStringsMap{$allStrings{$identifier}};
+    }
+
+    print F StaticString::GenerateStrings(\%fallbackStrings) if %fallbackStrings;
 
     if (keys %allElements) {
         print F "// Tags\n";
@@ -1551,12 +1626,16 @@ END
 
     printInit($F, 0);
 
-    print(F "    AtomString ${lowercaseNamespacePrefix}NS(\"$parameters{namespaceURI}\"_s);\n\n");
+    if (exists $atomStringsMap{$parameters{namespaceURI}}) {
+        print(F "    const AtomString& ${lowercaseNamespacePrefix}NS = WTF::AtomStrings::staticAtom<$atomStringsMap{$parameters{namespaceURI}}>();\n\n");
+    } else {
+        print(F "    AtomString ${lowercaseNamespacePrefix}NS(\"$parameters{namespaceURI}\"_s);\n\n");
+    }
 
     print(F "    // Namespace\n");
     print(F "    ${lowercaseNamespacePrefix}NamespaceURI.construct(${lowercaseNamespacePrefix}NS);\n");
     print(F "\n");
-    print F StaticString::GenerateStringAsserts(\%allStrings);
+    print F StaticString::GenerateStringAsserts(\%fallbackStrings) if %fallbackStrings;
 
     if (keys %allElements) {
         my $tagsNamespace = $parameters{elementsNullNamespace} ? "nullAtom()" : "${lowercaseNamespacePrefix}NS";
@@ -1693,8 +1772,12 @@ sub printDefinitions
     print F "    // Initialize $type\n";
     for my $key (sort keys %$namesRef) {
         my $identifier = $namesRef->{$key}{identifier};
+        my $localName = $namesRef->{$key}{localName};
         my $nodeNameEnumValue = $namesRef->{$key}{nodeNameEnumValue} || "Unknown";
-        print F "    $identifier$shortCamelType.construct(nullAtom(), AtomString(${identifier}Data), $namespaceURI, Namespace::$namespaceEnumValue, NodeName::$nodeNameEnumValue);\n";
+        my $localNameExpr = exists $atomStringsMap{$localName}
+            ? "WTF::AtomStrings::staticAtom<$atomStringsMap{$localName}>()"
+            : "AtomString(${identifier}Data)";
+        print F "    $identifier$shortCamelType.construct(nullAtom(), $localNameExpr, $namespaceURI, Namespace::$namespaceEnumValue, NodeName::$nodeNameEnumValue);\n";
     }
 }
 

@@ -149,6 +149,20 @@ void JSHeapData::reconcileWeakReferencesAtGCEnd(VM& vm, CollectionScope collecti
 
 DEFINE_ALLOCATOR_WITH_HEAP_IDENTIFIER(JSVMClientData);
 
+namespace BuiltinSymbols {
+
+#define DEFINE_WEBCORE_BUILTIN_PRIVATE_NAME(name) static constinit SymbolImpl::StaticSymbolImpl name##PrivateName { #name, SymbolImpl::s_flagIsPrivate };
+WEBCORE_COMMON_PRIVATE_IDENTIFIERS_EACH_PROPERTY_NAME(DEFINE_WEBCORE_BUILTIN_PRIVATE_NAME)
+#undef DEFINE_WEBCORE_BUILTIN_PRIVATE_NAME
+
+#define WEBCORE_BUILTIN_PRIVATE_NAME_IDENTIFIER(name) { &name##PrivateName },
+constinit const std::array<StaticSymbolIdentifier, static_cast<unsigned>(PrivateNameIndex::Count)> privateNameIdentifiers { {
+    WEBCORE_COMMON_PRIVATE_IDENTIFIERS_EACH_PROPERTY_NAME(WEBCORE_BUILTIN_PRIVATE_NAME_IDENTIFIER)
+} };
+#undef WEBCORE_BUILTIN_PRIVATE_NAME_IDENTIFIER
+
+} // namespace BuiltinSymbols
+
 // FIXME: Remove the __attribute__((nodebug)) when <rdar://68246686> is fixed.
 #if COMPILER(CLANG)
 __attribute__((nodebug))
@@ -159,6 +173,7 @@ WebCoreBuiltinNames::WebCoreBuiltinNames()
     auto& jscBuiltinNames = JSC::BuiltinNames::singleton();
 #define EXPORT_NAME(name) jscBuiltinNames.appendExternalName(m_privateNameSet, name##PublicName(), name##PrivateName());
     WEBCORE_COMMON_PRIVATE_IDENTIFIERS_EACH_PROPERTY_NAME(EXPORT_NAME)
+    WEBCORE_ADDITIONAL_PRIVATE_IDENTIFIERS(EXPORT_NAME)
 #undef EXPORT_NAME
     JSBuiltinFunctions::exportNames(jscBuiltinNames, m_privateNameSet);
 }

@@ -296,6 +296,7 @@ TEST(WTF, StaticAtomStringsAreTableAtoms)
         EXPECT_TRUE(staticImpl.isAtom());
         EXPECT_TRUE(staticImpl.isStatic());
         EXPECT_TRUE(staticImpl.is8Bit());
+        EXPECT_EQ(staticImpl.existingHash(), StringHasher::computeHashAndMaskTop8Bits(staticImpl.span8()));
 
         Vector<Latin1Character> characters(staticImpl.span8());
         String copy { characters.span() };
@@ -322,6 +323,10 @@ TEST(WTF, StaticAtomStringAccessors)
     EXPECT_EQ(WTF::AtomStrings::underscoreProtoAtom(), "__proto__"_s);
     EXPECT_EQ(WTF::AtomStrings::dollarAtom().impl(), WTF::AtomStrings::singleCharacterAtom('$').impl());
     EXPECT_EQ(AtomString("length"_s).impl(), WTF::AtomStrings::lengthAtom().impl());
+    EXPECT_EQ(WTF::AtomStrings::DOMContentLoadedAtom(), "DOMContentLoaded"_s);
+    EXPECT_EQ(AtomString("DOMContentLoaded"_s).impl(), WTF::AtomStrings::DOMContentLoadedAtom().impl());
+    EXPECT_EQ(WTF::AtomStrings::textHTMLContentTypeAtom(), "text/html"_s);
+    EXPECT_EQ(WTF::AtomStrings::AbortSignalAtom(), "AbortSignal"_s);
 
     for (unsigned character = 0; character < WTF::AtomStrings::singleCharacterCount; ++character) {
         auto& atom = WTF::AtomStrings::singleCharacterAtom(character);

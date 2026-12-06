@@ -38,6 +38,7 @@
 #include "TypedElementDescendantIteratorInlines.h"
 #include <wtf/StdLibExtras.h>
 #include <wtf/TZoneMallocInlines.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -198,8 +199,7 @@ bool HTMLFieldSetElement::supportsFocus() const
 
 const AtomString& HTMLFieldSetElement::formControlType() const
 {
-    static MainThreadNeverDestroyed<const AtomString> fieldset("fieldset"_s);
-    return fieldset;
+    return WTF::AtomStrings::fieldsetAtom();
 }
 
 RenderPtr<RenderElement> HTMLFieldSetElement::createElementRenderer(UniqueRef<Style::ComputedStyle>&& style, const RenderTreePosition&)

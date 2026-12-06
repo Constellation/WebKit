@@ -63,14 +63,12 @@ namespace WebCore::ImageControlsMac {
 
 static const AtomString& imageControlsElementIdentifier()
 {
-    static MainThreadNeverDestroyed<const AtomString> identifier("image-controls"_s);
-    return identifier;
+    return WTF::AtomStrings::imageControlsAtom();
 }
 
 static const AtomString& imageControlsButtonIdentifier()
 {
-    static MainThreadNeverDestroyed<const AtomString> identifier("image-controls-button"_s);
-    return identifier;
+    return WTF::AtomStrings::imageControlsButtonAtom();
 }
 
 bool hasImageControls(const HTMLElement& element)

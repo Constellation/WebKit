@@ -59,26 +59,22 @@ WTF_MAKE_TZONE_ALLOCATED_IMPL(TextTrack);
 
 static const AtomString& descriptionsKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> descriptions("descriptions"_s);
-    return descriptions;
+    return WTF::AtomStrings::descriptionsAtom();
 }
 
 static const AtomString& chaptersKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> chapters("chapters"_s);
-    return chapters;
+    return WTF::AtomStrings::chaptersAtom();
 }
 
 static const AtomString& metadataKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> metadata("metadata"_s);
-    return metadata;
+    return WTF::AtomStrings::metadataAtom();
 }
-    
+
 static const AtomString& forcedKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> forced("forced"_s);
-    return forced;
+    return WTF::AtomStrings::forcedAtom();
 }
 
 TextTrack& TextTrack::captionMenuOffItemSingleton()

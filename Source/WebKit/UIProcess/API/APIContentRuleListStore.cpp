@@ -627,7 +627,6 @@ void ContentRuleListStore::compileContentRuleListFile(WTF::String&& filePath, WT
 {
     ASSERT(RunLoop::isMain());
 
-    WebCore::initializeCommonAtomStrings();
     WebCore::QualifiedName::init();
 
     std::expected<Vector<WebCore::ContentExtensions::ContentExtensionRule>, std::error_code> parsedRules;

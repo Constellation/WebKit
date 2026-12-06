@@ -37,8 +37,6 @@ enum class CanvasContent : bool {
 
 inline CanvasContent toValidCanvasContent(const AtomString& value)
 {
-    static MainThreadNeverDestroyed<const AtomString> fallbackValue("fallback"_s);
-    static MainThreadNeverDestroyed<const AtomString> drawableValue("drawable"_s);
     if (equalLettersIgnoringASCIICase(value, "fallback"_s))
         return CanvasContent::Fallback;
     if (equalLettersIgnoringASCIICase(value, "drawable"_s))

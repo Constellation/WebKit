@@ -40,6 +40,7 @@
 #include "StaticRange.h"
 #include <algorithm>
 #include <wtf/Borrow.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
     
@@ -167,15 +168,9 @@ void HighlightRegistry::setHighlightVisibility(HighlightVisibility highlightVisi
 }
 #endif
 
-static const AtomString& annotationHighlightKey()
-{
-    static MainThreadNeverDestroyed<const AtomString> key { "annotationHighlightKey"_s };
-    return key.get();
-}
-
 void HighlightRegistry::addAnnotationHighlightWithRange(Ref<StaticRange>&& value)
 {
-    auto& key = annotationHighlightKey();
+    auto& key = WTF::AtomStrings::annotationHighlightKeyAtom();
     if (RefPtr highlight = m_map.get(key)) {
         highlight->addToSetLike(value);
         return;

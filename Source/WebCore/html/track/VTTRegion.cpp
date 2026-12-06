@@ -47,6 +47,7 @@
 #include "VTTScanner.h"
 #include "WebVTTParser.h"
 #include <wtf/MathExtras.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -124,8 +125,7 @@ ExceptionOr<void> VTTRegion::setViewportAnchorY(double value)
 
 static const AtomString& upKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> upKeyword("up"_s);
-    return upKeyword;
+    return WTF::AtomStrings::upAtom();
 }
 
 void VTTRegion::setScroll(const ScrollSetting value)
@@ -249,9 +249,7 @@ void VTTRegion::parseSettingValue(RegionSetting setting, VTTScanner& input)
 
 const AtomString& VTTRegion::textTrackCueContainerScrollingClass()
 {
-    static MainThreadNeverDestroyed<const AtomString> trackRegionCueContainerScrollingClass("scrolling"_s);
-
-    return trackRegionCueContainerScrollingClass;
+    return WTF::AtomStrings::scrollingAtom();
 }
 
 void VTTRegion::appendTextTrackCueBox(Ref<TextTrackCueBox>&& displayBox)

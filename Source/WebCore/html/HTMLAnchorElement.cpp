@@ -70,6 +70,7 @@
 #include <wtf/RuntimeApplicationChecks.h>
 #include <wtf/TZoneMallocInlines.h>
 #include <wtf/WeakHashMap.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/MakeString.h>
 #include <wtf/text/StringBuilder.h>
 
@@ -330,9 +331,7 @@ bool HTMLAnchorElement::isSystemPreviewLink()
     if (!document().settings().systemPreviewEnabled())
         return false;
 
-    static MainThreadNeverDestroyed<const AtomString> systemPreviewRelValue("ar"_s);
-
-    if (!protect(relList())->contains(systemPreviewRelValue))
+    if (!protect(relList())->contains(WTF::AtomStrings::arAtom()))
         return false;
 
     if (RefPtr child = firstElementChild()) {

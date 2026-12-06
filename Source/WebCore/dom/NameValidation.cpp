@@ -123,21 +123,14 @@ NODELETE static CustomElementNameValidationStatus validateCustomElementNameChara
 
 static bool isStandardElementName(const AtomString& localName)
 {
-#if ENABLE(MATHML)
-    const auto& annotationXmlLocalName = MathMLNames::annotation_xmlTag->localName();
-#else
-    static MainThreadNeverDestroyed<const AtomString> annotationXmlLocalName("annotation-xml"_s);
-#endif
-    static MainThreadNeverDestroyed<const AtomString> colorProfileLocalName("color-profile"_s);
-
     return localName == SVGNames::font_faceTag->localName()
         || localName == SVGNames::font_face_formatTag->localName()
         || localName == SVGNames::font_face_nameTag->localName()
         || localName == SVGNames::font_face_srcTag->localName()
         || localName == SVGNames::font_face_uriTag->localName()
         || localName == SVGNames::missing_glyphTag->localName()
-        || localName == annotationXmlLocalName
-        || localName == colorProfileLocalName;
+        || localName == WTF::AtomStrings::annotationXMLAtom()
+        || localName == WTF::AtomStrings::colorProfileAtom();
 }
 
 // https://html.spec.whatwg.org/#valid-custom-element-name

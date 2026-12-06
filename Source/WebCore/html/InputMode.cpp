@@ -108,14 +108,12 @@ const AtomString& email()
 
 const AtomString& numeric()
 {
-    static MainThreadNeverDestroyed<const AtomString> mode("numeric"_s);
-    return mode;
+    return WTF::AtomStrings::numericAtom();
 }
 
 const AtomString& decimal()
 {
-    static MainThreadNeverDestroyed<const AtomString> mode("decimal"_s);
-    return mode;
+    return WTF::AtomStrings::decimalAtom();
 }
 
 const AtomString& search()

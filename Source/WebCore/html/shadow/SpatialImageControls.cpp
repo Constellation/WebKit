@@ -50,6 +50,7 @@
 #include "TreeScopeInlines.h"
 #include "UserAgentStyleSheets.h"
 #include <wtf/text/AtomString.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore::SpatialImageControls {
 
@@ -57,14 +58,12 @@ namespace WebCore::SpatialImageControls {
 
 static const AtomString& spatialImageControlsElementIdentifier()
 {
-    static MainThreadNeverDestroyed<const AtomString> identifier("spatial-image-controls"_s);
-    return identifier;
+    return WTF::AtomStrings::spatialImageControlsAtom();
 }
 
 static const AtomString& spatialImageControlsButtonIdentifier()
 {
-    static MainThreadNeverDestroyed<const AtomString> identifier("spatial-image-controls-button"_s);
-    return identifier;
+    return WTF::AtomStrings::spatialImageControlsButtonAtom();
 }
 
 bool hasSpatialImageControls(const HTMLElement& element)

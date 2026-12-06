@@ -2084,9 +2084,9 @@ POSSIBLE_ADDITIONAL_CSS_VALUE_KEYWORDS = \
             $(ADDITIONS_PATHS), \
             $(ADDITIONS_PATH)/$(CSS_VALUE_KEYWORDS)))))
 
-WEBCORE_CSS_PROPERTY_NAMES := $(WebCore)/css/CSSProperties.json
-WEBCORE_CSS_VALUE_KEYWORDS := $(WebCore)/css/CSSValueKeywords.in
-WEBCORE_CSS_VALUE_KEYWORDS := $(WEBCORE_CSS_VALUE_KEYWORDS) $(WebCore)/css/SVGCSSValueKeywords.in $(POSSIBLE_ADDITIONAL_CSS_VALUE_KEYWORDS)
+WEBCORE_CSS_PROPERTY_NAMES := $(WTF_BUILD_SCRIPTS_DIR)/CSS/CSSProperties.json
+WEBCORE_CSS_VALUE_KEYWORDS := $(WTF_BUILD_SCRIPTS_DIR)/CSS/CSSValueKeywords.in
+WEBCORE_CSS_VALUE_KEYWORDS := $(WEBCORE_CSS_VALUE_KEYWORDS) $(WTF_BUILD_SCRIPTS_DIR)/CSS/SVGCSSValueKeywords.in $(POSSIBLE_ADDITIONAL_CSS_VALUE_KEYWORDS)
 
 CSS_PROPERTY_NAME_FILES = \
     CSSPropertyInitialValuesGeneratedInlines.h \
@@ -2113,10 +2113,12 @@ CSS_PROPERTY_NAME_FILES = \
 #
 CSS_PROPERTY_NAME_FILES_PATTERNS = $(call to-pattern, $(CSS_PROPERTY_NAME_FILES))
 
+WTF_ATOM_STRINGS_MAP := $(WTF_BUILD_SCRIPTS_DIR)/AtomStrings.json
+
 all : $(CSS_PROPERTY_NAME_FILES)
-$(CSS_PROPERTY_NAME_FILES_PATTERNS) : $(WEBCORE_CSS_PROPERTY_NAMES) $(WebCore)/css/scripts/process-css-properties.py $(FEATURE_AND_PLATFORM_FLAGS_RESPONSE_FILE)
+$(CSS_PROPERTY_NAME_FILES_PATTERNS) : $(WEBCORE_CSS_PROPERTY_NAMES) $(WebCore)/css/scripts/process-css-properties.py $(FEATURE_AND_PLATFORM_FLAGS_RESPONSE_FILE) $(WTF_ATOM_STRINGS_MAP)
 	$(PERL) -pe '' $(WEBCORE_CSS_PROPERTY_NAMES) > CSSProperties.json
-	$(PYTHON) "$(WebCore)/css/scripts/process-css-properties.py" --gperf-executable $(GPERF) --defines "$(FEATURE_AND_PLATFORM_DEFINES)"
+	$(PYTHON) "$(WebCore)/css/scripts/process-css-properties.py" --gperf-executable $(GPERF) --defines "$(FEATURE_AND_PLATFORM_DEFINES)" --atom-strings "$(WTF_ATOM_STRINGS_MAP)"
 
 CSS_VALUE_KEYWORD_FILES = \
     CSSValueKeywords.h \
@@ -2126,15 +2128,15 @@ CSS_VALUE_KEYWORD_FILES = \
 CSS_VALUE_KEYWORD_FILES_PATTERNS = $(call to-pattern, $(CSS_VALUE_KEYWORD_FILES))
 
 all : $(CSS_VALUE_KEYWORD_FILES)
-$(CSS_VALUE_KEYWORD_FILES_PATTERNS) : $(WEBCORE_CSS_VALUE_KEYWORDS) $(WebCore)/css/scripts/process-css-values.py $(FEATURE_AND_PLATFORM_FLAGS_RESPONSE_FILE)
+$(CSS_VALUE_KEYWORD_FILES_PATTERNS) : $(WEBCORE_CSS_VALUE_KEYWORDS) $(WebCore)/css/scripts/process-css-values.py $(FEATURE_AND_PLATFORM_FLAGS_RESPONSE_FILE) $(WTF_ATOM_STRINGS_MAP)
 	$(PERL) -pe '' $(WEBCORE_CSS_VALUE_KEYWORDS) > CSSValueKeywords.in
-	$(PYTHON) "$(WebCore)/css/scripts/process-css-values.py" --gperf-executable $(GPERF) --defines "$(FEATURE_AND_PLATFORM_DEFINES)"
+	$(PYTHON) "$(WebCore)/css/scripts/process-css-values.py" --gperf-executable $(GPERF) --defines "$(FEATURE_AND_PLATFORM_DEFINES)" --atom-strings "$(WTF_ATOM_STRINGS_MAP)"
 
 # --------
 
 # CSS pseudo class & element selector code and maps.
 
-WEBCORE_CSS_PSEUDO_SELECTORS := $(WebCore)/css/CSSPseudoSelectors.json
+WEBCORE_CSS_PSEUDO_SELECTORS := $(WTF_BUILD_SCRIPTS_DIR)/CSS/CSSPseudoSelectors.json
 
 CSS_PSEUDO_SELECTOR_FILES = \
     CSSSelectorEnums.h \
@@ -2147,9 +2149,9 @@ CSS_PSEUDO_SELECTOR_FILES = \
 #
 CSS_PSEUDO_SELECTOR_FILES_PATTERNS = $(call to-pattern, $(CSS_PSEUDO_SELECTOR_FILES))
 all : $(CSS_PSEUDO_SELECTOR_FILES)
-$(CSS_PSEUDO_SELECTOR_FILES_PATTERNS) : $(WEBCORE_CSS_PSEUDO_SELECTORS) $(WebCore)/css/scripts/process-css-pseudo-selectors.py $(FEATURE_AND_PLATFORM_FLAGS_RESPONSE_FILE)
+$(CSS_PSEUDO_SELECTOR_FILES_PATTERNS) : $(WEBCORE_CSS_PSEUDO_SELECTORS) $(WebCore)/css/scripts/process-css-pseudo-selectors.py $(FEATURE_AND_PLATFORM_FLAGS_RESPONSE_FILE) $(WTF_ATOM_STRINGS_MAP)
 	$(PERL) -pe '' $(WEBCORE_CSS_PSEUDO_SELECTORS) > CSSPseudoSelectors.json
-	$(PYTHON) "$(WebCore)/css/scripts/process-css-pseudo-selectors.py" --gperf-executable $(GPERF) --defines "$(FEATURE_AND_PLATFORM_DEFINES)"
+	$(PYTHON) "$(WebCore)/css/scripts/process-css-pseudo-selectors.py" --gperf-executable $(GPERF) --defines "$(FEATURE_AND_PLATFORM_DEFINES)" --atom-strings "$(WTF_ATOM_STRINGS_MAP)"
 
 # --------
 
@@ -2431,8 +2433,8 @@ WEBKIT_FONT_FAMILY_NAME_FILES = \
 WEBKIT_FONT_FAMILY_NAME_FILES_PATTERNS = $(call to-pattern, $(WEBKIT_FONT_FAMILY_NAME_FILES))
 
 all : $(WEBKIT_FONT_FAMILY_NAME_FILES)
-$(WEBKIT_FONT_FAMILY_NAME_FILES_PATTERNS): $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WebCore)/css/WebKitFontFamilyNames.in
-	$(PERL) $< --fonts $(WebCore)/css/WebKitFontFamilyNames.in
+$(WEBKIT_FONT_FAMILY_NAME_FILES_PATTERNS): $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WTF_BUILD_SCRIPTS_DIR)/CSS/WebKitFontFamilyNames.in $(WTF_ATOM_STRINGS_MAP)
+	$(PERL) $< --fonts $(WTF_BUILD_SCRIPTS_DIR)/CSS/WebKitFontFamilyNames.in --atom-strings $(WTF_ATOM_STRINGS_MAP)
 
 # HTML tag and attribute names
 
@@ -2449,24 +2451,24 @@ HTML_TAG_FILES_PATTERNS = $(call to-pattern, $(HTML_TAG_FILES))
 
 all : $(HTML_TAG_FILES)
 
-$(HTML_TAG_FILES_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WebCore)/html/HTMLTagNames.in $(WebCore)/html/HTMLAttributeNames.in $(FEATURE_AND_PLATFORM_FLAGS_RESPONSE_FILE)
-	$(PERL) $< --elements $(WebCore)/html/HTMLTagNames.in --attrs $(WebCore)/html/HTMLAttributeNames.in --factory --wrapperFactory
+$(HTML_TAG_FILES_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/HTMLTagNames.in $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/HTMLAttributeNames.in $(FEATURE_AND_PLATFORM_FLAGS_RESPONSE_FILE) $(WTF_ATOM_STRINGS_MAP)
+	$(PERL) $< --elements $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/HTMLTagNames.in --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/HTMLAttributeNames.in --factory --wrapperFactory --atom-strings $(WTF_ATOM_STRINGS_MAP)
 
 XML_NS_NAMES_FILES = XMLNSNames.cpp XMLNSNames.h
 XML_NS_NAMES_FILES_PATTERNS = $(call to-pattern, $(XML_NS_NAMES_FILES))
 
 all : $(XML_NS_NAMES_FILES)
 
-$(XML_NS_NAMES_FILES_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WebCore)/xml/xmlnsattrs.in
-	$(PERL) $< --attrs $(WebCore)/xml/xmlnsattrs.in
+$(XML_NS_NAMES_FILES_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xmlnsattrs.in $(WTF_ATOM_STRINGS_MAP)
+	$(PERL) $< --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xmlnsattrs.in --atom-strings $(WTF_ATOM_STRINGS_MAP)
 
 XML_NAMES_FILES = XMLNames.cpp XMLNames.h
 XML_NAMES_FILES_PATTERNS = $(call to-pattern, $(XML_NAMES_FILES))
 
 all : $(XML_NAMES_FILES)
 
-$(XML_NAMES_FILES_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WebCore)/xml/xmlattrs.in
-	$(PERL) $< --attrs $(WebCore)/xml/xmlattrs.in
+$(XML_NAMES_FILES_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xmlattrs.in $(WTF_ATOM_STRINGS_MAP)
+	$(PERL) $< --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xmlattrs.in --atom-strings $(WTF_ATOM_STRINGS_MAP)
 
 # --------
 
@@ -2485,16 +2487,16 @@ SVG_TAG_FILES_PATTERNS = $(call to-pattern, $(SVG_TAG_FILES))
 
 all : $(SVG_TAG_FILES)
 
-$(SVG_TAG_FILES_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WebCore)/svg/svgtags.in $(WebCore)/svg/svgattrs.in $(FEATURE_AND_PLATFORM_FLAGS_RESPONSE_FILE)
-	$(PERL) $< --elements $(WebCore)/svg/svgtags.in --attrs $(WebCore)/svg/svgattrs.in --factory --wrapperFactory
+$(SVG_TAG_FILES_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/svgtags.in $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/svgattrs.in $(FEATURE_AND_PLATFORM_FLAGS_RESPONSE_FILE) $(WTF_ATOM_STRINGS_MAP)
+	$(PERL) $< --elements $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/svgtags.in --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/svgattrs.in --factory --wrapperFactory --atom-strings $(WTF_ATOM_STRINGS_MAP)
 
 XLINK_NAMES_FILES = XLinkNames.cpp XLinkNames.h
 XLINK_NAMES_FILES_PATTERNS = $(call to-pattern, $(XLINK_NAMES_FILES))
 
 all : $(XLINK_NAMES_FILES)
 
-$(XLINK_NAMES_FILES_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WebCore)/svg/xlinkattrs.in
-	$(PERL) $< --attrs $(WebCore)/svg/xlinkattrs.in
+$(XLINK_NAMES_FILES_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xlinkattrs.in $(WTF_ATOM_STRINGS_MAP)
+	$(PERL) $< --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xlinkattrs.in --atom-strings $(WTF_ATOM_STRINGS_MAP)
 
 # --------
 
@@ -2535,7 +2537,7 @@ $(EVENT_TARGET_FACTORY_PATTERNS) : $(EVENT_FACTORY_SCRIPTS) $(EVENT_TARGET_FACTO
 
 # Event names
 
-EVENT_NAME_JSON := $(WebCore)/dom/EventNames.json
+EVENT_NAME_JSON := $(WTF_BUILD_SCRIPTS_DIR)/EventNames/EventNames.json
 
 EVENT_NAME_FILES = \
     EventNames.cpp \
@@ -2563,8 +2565,8 @@ MATH_ML_GENERATED_FILES = \
 MATH_ML_GENERATED_PATTERNS = $(call to-pattern, $(MATH_ML_GENERATED_FILES))
 
 all : $(MATH_ML_GENERATED_FILES)
-$(MATH_ML_GENERATED_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WebCore)/mathml/mathtags.in $(WebCore)/mathml/mathattrs.in
-	$(PERL) $< --elements $(WebCore)/mathml/mathtags.in --attrs $(WebCore)/mathml/mathattrs.in --factory --wrapperFactory
+$(MATH_ML_GENERATED_PATTERNS) : $(WebCore)/dom/make_names.pl $(WebCore)/bindings/scripts/Hasher.pm $(WebCore)/bindings/scripts/StaticString.pm $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/mathtags.in $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/mathattrs.in $(WTF_ATOM_STRINGS_MAP)
+	$(PERL) $< --elements $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/mathtags.in --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/mathattrs.in --factory --wrapperFactory --atom-strings $(WTF_ATOM_STRINGS_MAP)
 
 # --------
 
@@ -2574,27 +2576,29 @@ DOM_NAME_ENUM_DEPS = \
     $(WebCore)/dom/make_names.pl \
     $(WebCore)/bindings/scripts/Hasher.pm \
     $(WebCore)/bindings/scripts/StaticString.pm \
-    $(WebCore)/html/HTMLTagNames.in \
-    $(WebCore)/svg/svgtags.in \
-    $(WebCore)/mathml/mathtags.in \
-    $(WebCore)/html/HTMLAttributeNames.in \
-    $(WebCore)/mathml/mathattrs.in \
-    $(WebCore)/svg/svgattrs.in \
-    $(WebCore)/svg/xlinkattrs.in \
-    $(WebCore)/xml/xmlattrs.in \
-    $(WebCore)/xml/xmlnsattrs.in \
+    $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/HTMLTagNames.in \
+    $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/svgtags.in \
+    $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/mathtags.in \
+    $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/HTMLAttributeNames.in \
+    $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/mathattrs.in \
+    $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/svgattrs.in \
+    $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xlinkattrs.in \
+    $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xmlattrs.in \
+    $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xmlnsattrs.in \
+    $(WTF_ATOM_STRINGS_MAP) \
 #
 
 DOM_NAME_ENUM_ARGUMENTS = \
-    --elements $(WebCore)/html/HTMLTagNames.in \
-    --elements $(WebCore)/svg/svgtags.in \
-    --elements $(WebCore)/mathml/mathtags.in \
-    --attrs $(WebCore)/html/HTMLAttributeNames.in \
-    --attrs $(WebCore)/mathml/mathattrs.in \
-    --attrs $(WebCore)/svg/svgattrs.in \
-    --attrs $(WebCore)/svg/xlinkattrs.in \
-    --attrs $(WebCore)/xml/xmlattrs.in \
-    --attrs $(WebCore)/xml/xmlnsattrs.in \
+    --atom-strings $(WTF_ATOM_STRINGS_MAP) \
+    --elements $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/HTMLTagNames.in \
+    --elements $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/svgtags.in \
+    --elements $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/mathtags.in \
+    --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/HTMLAttributeNames.in \
+    --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/mathattrs.in \
+    --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/svgattrs.in \
+    --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xlinkattrs.in \
+    --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xmlattrs.in \
+    --attrs $(WTF_BUILD_SCRIPTS_DIR)/DOMNames/xmlnsattrs.in \
 #
 
 TAG_NAME_GENERATED_FILES = \

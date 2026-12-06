@@ -26,17 +26,25 @@
 #include "config.h"
 #include "CachedResourceRequestInitiatorTypes.h"
 
+#include <wtf/text/AtomStrings.h>
+
 namespace WebCore {
 
 CachedResourceRequestInitiatorTypes::CachedResourceRequestInitiatorTypes()
-    : css("css"_s)
-    , eventsource("eventsource"_s)
-    , fetch("fetch"_s)
-    , icon("icon"_s)
-    , navigation("navigation"_s)
-    , ping("ping"_s)
-    , xmlhttprequest("xmlhttprequest"_s)
+    : css(WTF::AtomStrings::cssAtom())
+    , eventsource(WTF::AtomStrings::eventsourceAtom())
+    , fetch(WTF::AtomStrings::fetchAtom())
+    , icon(WTF::AtomStrings::iconAtom())
+    , navigation(WTF::AtomStrings::navigationAtom())
+    , ping(WTF::AtomStrings::pingAtom())
+    , xmlhttprequest(WTF::AtomStrings::xmlhttprequestAtom())
 {
+}
+
+const CachedResourceRequestInitiatorTypes& cachedResourceRequestInitiatorTypes()
+{
+    static NeverDestroyed<const CachedResourceRequestInitiatorTypes> types;
+    return types;
 }
 
 } // namespace WebCore

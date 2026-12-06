@@ -829,15 +829,43 @@ endif ()
 set(WTF_INTERFACE_LIBRARIES WTF)
 set(WTF_INTERFACE_INCLUDE_DIRECTORIES ${WTF_FRAMEWORK_HEADERS_DIR})
 
+set(WTF_DOM_NAME_FILES
+    ${WTF_DIR}/Scripts/DOMNames/HTMLTagNames.in
+    ${WTF_DIR}/Scripts/DOMNames/HTMLAttributeNames.in
+    ${WTF_DIR}/Scripts/DOMNames/svgtags.in
+    ${WTF_DIR}/Scripts/DOMNames/svgattrs.in
+    ${WTF_DIR}/Scripts/DOMNames/xlinkattrs.in
+    ${WTF_DIR}/Scripts/DOMNames/mathtags.in
+    ${WTF_DIR}/Scripts/DOMNames/mathattrs.in
+    ${WTF_DIR}/Scripts/DOMNames/xmlattrs.in
+    ${WTF_DIR}/Scripts/DOMNames/xmlnsattrs.in
+)
+set(WTF_CSS_VALUE_FILES
+    ${WTF_DIR}/Scripts/CSS/CSSValueKeywords.in
+    ${WTF_DIR}/Scripts/CSS/SVGCSSValueKeywords.in
+)
+
 add_custom_command(
-    OUTPUT ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.h ${WTF_HEADERS_DIR}/text/AtomStrings.h ${WTF_DERIVED_SOURCES_DIR}/AtomStringsData.h
+    OUTPUT ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.h ${WTF_HEADERS_DIR}/text/AtomStrings.h ${WTF_DERIVED_SOURCES_DIR}/AtomStringsData.h ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.json ${WTF_SCRIPTS_DIR}/AtomStrings.json
     MAIN_DEPENDENCY ${WTF_DIR}/wtf/text/AtomStrings.yaml
-    DEPENDS ${WTF_DIR}/Scripts/GenerateAtomStrings.rb
-    COMMAND ${CMAKE_COMMAND} -E make_directory ${WTF_DERIVED_SOURCES_DIR}/wtf/text ${WTF_HEADERS_DIR}/text
-    COMMAND ${Ruby_EXECUTABLE} ${WTF_DIR}/Scripts/GenerateAtomStrings.rb --input ${WTF_DIR}/wtf/text/AtomStrings.yaml --header ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.h --data ${WTF_DERIVED_SOURCES_DIR}/AtomStringsData.h
+    DEPENDS ${WTF_DIR}/Scripts/GenerateAtomStrings.rb ${WTF_DIR}/Scripts/EventNames/EventNames.json ${WTF_DOM_NAME_FILES} ${WTF_DIR}/Scripts/CSS/WebKitFontFamilyNames.in ${WTF_DIR}/Scripts/CSS/CSSPseudoSelectors.json ${WTF_DIR}/Scripts/CSS/CSSProperties.json ${WTF_CSS_VALUE_FILES}
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${WTF_DERIVED_SOURCES_DIR}/wtf/text ${WTF_HEADERS_DIR}/text ${WTF_SCRIPTS_DIR}
+    COMMAND ${Ruby_EXECUTABLE} ${WTF_DIR}/Scripts/GenerateAtomStrings.rb
+        --input ${WTF_DIR}/wtf/text/AtomStrings.yaml
+        --event-names ${WTF_DIR}/Scripts/EventNames/EventNames.json
+        --dom-names "$<JOIN:${WTF_DOM_NAME_FILES},;--dom-names;>"
+        --font-names ${WTF_DIR}/Scripts/CSS/WebKitFontFamilyNames.in
+        --css-pseudo-selectors ${WTF_DIR}/Scripts/CSS/CSSPseudoSelectors.json
+        --css-properties ${WTF_DIR}/Scripts/CSS/CSSProperties.json
+        --css-values "$<JOIN:${WTF_CSS_VALUE_FILES},;--css-values;>"
+        --header ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.h
+        --data ${WTF_DERIVED_SOURCES_DIR}/AtomStringsData.h
+        --map ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.json
     COMMAND ${CMAKE_COMMAND} -E copy ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.h ${WTF_HEADERS_DIR}/text/AtomStrings.h
+    COMMAND ${CMAKE_COMMAND} -E copy ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.json ${WTF_SCRIPTS_DIR}/AtomStrings.json
+    COMMAND_EXPAND_LISTS
     VERBATIM)
-add_custom_target(WTF_GenerateAtomStrings DEPENDS ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.h ${WTF_HEADERS_DIR}/text/AtomStrings.h ${WTF_DERIVED_SOURCES_DIR}/AtomStringsData.h)
+add_custom_target(WTF_GenerateAtomStrings DEPENDS ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.h ${WTF_HEADERS_DIR}/text/AtomStrings.h ${WTF_DERIVED_SOURCES_DIR}/AtomStringsData.h ${WTF_DERIVED_SOURCES_DIR}/wtf/text/AtomStrings.json ${WTF_SCRIPTS_DIR}/AtomStrings.json)
 set(WTF_INTERFACE_DEPENDENCIES WTF_CopyHeaders WTF_GenerateAtomStrings)
 set(WTF_DEPENDENCIES WTF_GenerateAtomStrings)
 
@@ -963,6 +991,24 @@ file(COPY
 set(WTF_PREFERENCES
     ../Scripts/GeneratePreferences.rb
     ../Scripts/GenerateSecurityFlags.rb
+
+    ../Scripts/CSS/CSSProperties.json
+    ../Scripts/CSS/CSSPseudoSelectors.json
+    ../Scripts/CSS/CSSValueKeywords.in
+    ../Scripts/CSS/SVGCSSValueKeywords.in
+    ../Scripts/CSS/WebKitFontFamilyNames.in
+
+    ../Scripts/DOMNames/HTMLAttributeNames.in
+    ../Scripts/DOMNames/HTMLTagNames.in
+    ../Scripts/DOMNames/mathattrs.in
+    ../Scripts/DOMNames/mathtags.in
+    ../Scripts/DOMNames/svgattrs.in
+    ../Scripts/DOMNames/svgtags.in
+    ../Scripts/DOMNames/xlinkattrs.in
+    ../Scripts/DOMNames/xmlattrs.in
+    ../Scripts/DOMNames/xmlnsattrs.in
+
+    ../Scripts/EventNames/EventNames.json
 
     ../Scripts/Preferences/SecurityFlags.yaml
     ../Scripts/Preferences/UnifiedWebPreferences.yaml

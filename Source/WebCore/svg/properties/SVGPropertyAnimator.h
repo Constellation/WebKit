@@ -31,6 +31,7 @@
 #include "SVGElement.h"
 #include "StyleExtractor.h"
 #include <wtf/TZoneMallocInlines.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
     
@@ -75,8 +76,7 @@ protected:
 
     String adjustForInheritance(SVGElement& targetElement, const String& value) const
     {
-        static MainThreadNeverDestroyed<const AtomString> inherit("inherit"_s);
-        return value == inherit ? computeInheritedCSSPropertyValue(targetElement) : value;
+        return value == WTF::AtomStrings::inheritAtom() ? computeInheritedCSSPropertyValue(targetElement) : value;
     }
 
     String computeCSSPropertyValue(SVGElement& targetElement, CSSPropertyID id) const

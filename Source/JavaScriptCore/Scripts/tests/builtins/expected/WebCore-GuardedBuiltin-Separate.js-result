@@ -42,7 +42,6 @@
 #include <JavaScriptCore/JSFunction.h>
 #include <JavaScriptCore/SlotVisitorInlines.h>
 #include <JavaScriptCore/UnlinkedFunctionExecutable.h>
-#include <wtf/NeverDestroyed.h>
 
 namespace JSC {
 class FunctionExecutable;
@@ -77,19 +76,13 @@ WEBCORE_FOREACH_GUARDEDBUILTIN_BUILTIN_CODE(DECLARE_BUILTIN_GENERATOR)
 
 class GuardedBuiltinBuiltinsWrapper : private JSC::WeakHandleOwner {
 public:
-    class Names {
-        WTF_MAKE_NONCOPYABLE(Names);
-    public:
-        WEBCORE_FOREACH_GUARDEDBUILTIN_BUILTIN_FUNCTION_NAME(DECLARE_BUILTIN_IDENTIFIER_ACCESSOR)
-
-    private:
-        friend class WTF::NeverDestroyed<Names>;
-        Names();
-
-        WEBCORE_FOREACH_GUARDEDBUILTIN_BUILTIN_FUNCTION_NAME(DECLARE_BUILTIN_NAMES)
+    enum class PrivateNameIndex : unsigned {
+#define DECLARE_BUILTIN_PRIVATE_NAME_INDEX(name) name##Index,
+        WEBCORE_FOREACH_GUARDEDBUILTIN_BUILTIN_FUNCTION_NAME(DECLARE_BUILTIN_PRIVATE_NAME_INDEX)
+#undef DECLARE_BUILTIN_PRIVATE_NAME_INDEX
+        Count
     };
 
-    static const Names& names();
     static void exportNames(const JSC::BuiltinNames&, JSC::BuiltinNames::PrivateNameSet&);
 
     explicit GuardedBuiltinBuiltinsWrapper(JSC::VM& vm)
@@ -106,13 +99,15 @@ public:
     WEBCORE_FOREACH_GUARDEDBUILTIN_BUILTIN_CODE(EXPOSE_BUILTIN_EXECUTABLES)
 #undef EXPOSE_BUILTIN_EXECUTABLES
 
-#define FORWARD_BUILTIN_IDENTIFIER_ACCESSOR(name) \
-    const JSC::Identifier& name##PublicName() const { return names().name##PublicName(); } \
-    const JSC::Identifier& name##PrivateName() const { return names().name##PrivateName(); }
-    WEBCORE_FOREACH_GUARDEDBUILTIN_BUILTIN_FUNCTION_NAME(FORWARD_BUILTIN_IDENTIFIER_ACCESSOR)
-#undef FORWARD_BUILTIN_IDENTIFIER_ACCESSOR
+#define DECLARE_BUILTIN_STATIC_IDENTIFIER_ACCESSOR(name) \
+    static const JSC::Identifier& name##PublicName() { return JSC::Identifiers::name##Atom(); } \
+    static const JSC::Identifier& name##PrivateName() { return JSC::Identifier::fromStaticSymbol(std::get<static_cast<unsigned>(PrivateNameIndex::name##Index)>(s_privateNameIdentifiers)); }
+    WEBCORE_FOREACH_GUARDEDBUILTIN_BUILTIN_FUNCTION_NAME(DECLARE_BUILTIN_STATIC_IDENTIFIER_ACCESSOR)
+#undef DECLARE_BUILTIN_STATIC_IDENTIFIER_ACCESSOR
 
 private:
+    static const std::array<JSC::StaticSymbolIdentifier, static_cast<unsigned>(PrivateNameIndex::Count)> s_privateNameIdentifiers;
+
     JSC::VM& m_vm;
 
 #define DECLARE_BUILTIN_SOURCE_MEMBERS(name, functionName, overriddenName, length) \
@@ -203,18 +198,19 @@ constinit const char* const s_guardedBuiltinIsReadableStreamLockedCode =
 ;
 
 
-GuardedBuiltinBuiltinsWrapper::Names::Names() = default;
+#define DEFINE_BUILTIN_PRIVATE_NAME(name) static constinit SymbolImpl::StaticSymbolImpl s_guardedBuiltin##name##PrivateName { #name, SymbolImpl::s_flagIsPrivate };
+WEBCORE_FOREACH_GUARDEDBUILTIN_BUILTIN_FUNCTION_NAME(DEFINE_BUILTIN_PRIVATE_NAME)
+#undef DEFINE_BUILTIN_PRIVATE_NAME
 
-const GuardedBuiltinBuiltinsWrapper::Names& GuardedBuiltinBuiltinsWrapper::names()
-{
-    static NeverDestroyed<Names> names;
-    return names;
-}
+#define BUILTIN_PRIVATE_NAME_IDENTIFIER(name) { &s_guardedBuiltin##name##PrivateName },
+constinit const std::array<JSC::StaticSymbolIdentifier, static_cast<unsigned>(GuardedBuiltinBuiltinsWrapper::PrivateNameIndex::Count)> GuardedBuiltinBuiltinsWrapper::s_privateNameIdentifiers { {
+    WEBCORE_FOREACH_GUARDEDBUILTIN_BUILTIN_FUNCTION_NAME(BUILTIN_PRIVATE_NAME_IDENTIFIER)
+} };
+#undef BUILTIN_PRIVATE_NAME_IDENTIFIER
 
 void GuardedBuiltinBuiltinsWrapper::exportNames(const JSC::BuiltinNames& builtinNames, JSC::BuiltinNames::PrivateNameSet& externalPrivateNameSet)
 {
-    auto& names = GuardedBuiltinBuiltinsWrapper::names();
-#define EXPORT_FUNCTION_NAME(name) builtinNames.appendExternalName(externalPrivateNameSet, names.name##PublicName(), names.name##PrivateName());
+#define EXPORT_FUNCTION_NAME(name) builtinNames.appendExternalName(externalPrivateNameSet, name##PublicName(), name##PrivateName());
     WEBCORE_FOREACH_GUARDEDBUILTIN_BUILTIN_FUNCTION_NAME(EXPORT_FUNCTION_NAME)
 #undef EXPORT_FUNCTION_NAME
 }

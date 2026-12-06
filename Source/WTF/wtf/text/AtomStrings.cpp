@@ -36,8 +36,11 @@ namespace WTF {
 AtomStringTable::AtomStringTable()
 {
     m_table.reserveInitialCapacity(AtomStrings::count);
-    for (auto& atom : AtomStrings::data.atoms)
-        m_table.addAssumingAbsent(StringEntry { &static_cast<StringImpl&>(*atom.m_pointer) });
+    for (auto& atom : AtomStrings::data.atoms) {
+        auto& impl = static_cast<StringImpl&>(*atom.m_pointer);
+        ASSERT_WITH_MESSAGE(impl.existingHash() == StringHasher::computeHashAndMaskTop8Bits(impl.span8()), "Static atom hash mismatch");
+        m_table.addAssumingAbsent(StringEntry { &impl });
+    }
 }
 
 } // namespace WTF

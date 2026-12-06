@@ -38,6 +38,7 @@
 #import <wtf/TZoneMallocInlines.h>
 #import <wtf/cf/TypeCastsCF.h>
 #import <wtf/cocoa/TypeCastsCocoa.h>
+#import <wtf/text/AtomStrings.h>
 #import <wtf/text/StringView.h>
 
 WTF_DECLARE_CF_TYPE_TRAIT(SecTrust);
@@ -149,8 +150,7 @@ static inline AtomString extractHTTPStatusText(CFHTTPMessageRef messageRef)
     if (auto httpStatusLine = adoptCF(CFHTTPMessageCopyResponseStatusLine(messageRef)))
         return extractReasonPhraseFromHTTPStatusLine(httpStatusLine.get());
 
-    static MainThreadNeverDestroyed<const AtomString> defaultStatusText("OK"_s);
-    return defaultStatusText;
+    return WTF::AtomStrings::OKAtom();
 }
 
 void ResourceResponse::platformLazyInit(InitLevel initLevel)

@@ -54,6 +54,7 @@
 #include <wtf/SetForScope.h>
 #include <wtf/TZoneMallocInlines.h>
 #include <wtf/Vector.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -309,20 +310,17 @@ String HTMLFormControlElement::resultForDialogSubmit() const
 
 static const AtomString& toggleAtom()
 {
-    static MainThreadNeverDestroyed<const AtomString> identifier("toggle"_s);
-    return identifier;
+    return WTF::AtomStrings::toggleAtom();
 }
 
 static const AtomString& showAtom()
 {
-    static MainThreadNeverDestroyed<const AtomString> identifier("show"_s);
-    return identifier;
+    return WTF::AtomStrings::showAtom();
 }
 
 static const AtomString& hideAtom()
 {
-    static MainThreadNeverDestroyed<const AtomString> identifier("hide"_s);
-    return identifier;
+    return WTF::AtomStrings::hideAtom();
 }
 
 // https://html.spec.whatwg.org/#popover-target-element

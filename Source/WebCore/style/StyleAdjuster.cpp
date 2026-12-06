@@ -94,6 +94,7 @@
 #include "WebAnimationTypes.h"
 #include <wtf/RobinHoodHashSet.h>
 #include <wtf/WeakHashMap.h>
+#include <wtf/text/AtomStrings.h>
 
 #if PLATFORM(COCOA)
 #include <wtf/cocoa/RuntimeApplicationChecksCocoa.h>
@@ -1223,14 +1224,12 @@ void Adjuster::adjustForSiteSpecificQuirks(Style::ComputedStyle& style) const
 
     if (documentQuirks.needsGMailOverflowScrollQuirk()) {
         // This turns sidebar scrollable without mouse move event.
-        static MainThreadNeverDestroyed<const AtomString> roleValue("navigation"_s);
-        if (style.overflowY() == Overflow::Hidden && m_element->attributeWithoutSynchronization(roleAttr) == roleValue)
+        if (style.overflowY() == Overflow::Hidden && m_element->attributeWithoutSynchronization(roleAttr) == WTF::AtomStrings::navigationAtom())
             style.setOverflowY(Overflow::Auto);
     }
 
     if (documentQuirks.needsGoogleDocsNavigationWidgetScrollQuirk()) {
-        static MainThreadNeverDestroyed<const AtomString> className("navigation-widget-content"_s);
-        if (style.visibility() == Visibility::Hidden && m_parentStyle.visibility() == Visibility::Visible && m_element->hasClassName(className))
+        if (style.visibility() == Visibility::Hidden && m_parentStyle.visibility() == Visibility::Visible && m_element->hasClassName(WTF::AtomStrings::navigationWidgetContentAtom()))
             style.setVisibility(Visibility::Visible);
     }
 
@@ -1264,11 +1263,8 @@ void Adjuster::adjustForSiteSpecificQuirks(Style::ComputedStyle& style) const
 #if ENABLE(VIDEO)
     if (documentQuirks.needsFullscreenDisplayNoneQuirk()) {
         if (is<HTMLDivElement>(*m_element) && style.display() == DisplayType::None) {
-            static MainThreadNeverDestroyed<const AtomString> instreamNativeVideoDivClass("instream-native-video--mobile"_s);
-            static MainThreadNeverDestroyed<const AtomString> videoElementID("vjs_video_3_html5_api"_s);
-
-            if (m_element->hasClassName(instreamNativeVideoDivClass)) {
-                RefPtr video = dynamicDowncast<HTMLVideoElement>(protect(m_element->treeScope())->getElementById(videoElementID));
+            if (m_element->hasClassName(WTF::AtomStrings::instreamNativeVideoMobileAtom())) {
+                RefPtr video = dynamicDowncast<HTMLVideoElement>(protect(m_element->treeScope())->getElementById(WTF::AtomStrings::vjs_video_3_html5_apiAtom()));
                 if (video && video->isFullscreen())
                     style.setDisplayMaintainingOriginalDisplay(DisplayType::BlockFlow);
             }

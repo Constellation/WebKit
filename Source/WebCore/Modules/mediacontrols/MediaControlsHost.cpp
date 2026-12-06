@@ -84,32 +84,29 @@
 #include <wtf/JSONValues.h>
 #include <wtf/Scope.h>
 #include <wtf/UUID.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/TextStream.h>
 
 namespace WebCore {
 
 const AtomString& MediaControlsHost::automaticKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> automatic("automatic"_s);
-    return automatic;
+    return WTF::AtomStrings::automaticAtom();
 }
 
 const AtomString& MediaControlsHost::forcedOnlyKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> forcedOnly("forced-only"_s);
-    return forcedOnly;
+    return WTF::AtomStrings::forcedOnlyAtom();
 }
 
 static const AtomString& alwaysOnKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> alwaysOn("always-on"_s);
-    return alwaysOn;
+    return WTF::AtomStrings::alwaysOnAtom();
 }
 
 static const AtomString& manualKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> alwaysOn("manual"_s);
-    return alwaysOn;
+    return WTF::AtomStrings::manualAtom();
 }
 
 MediaControlsHost::MediaControlsHost(HTMLMediaElement& mediaElement)
@@ -157,8 +154,7 @@ String MediaControlsHost::layoutTraitsClassName() const
 
 const AtomString& MediaControlsHost::mediaControlsContainerClassName() const
 {
-    static MainThreadNeverDestroyed<const AtomString> className("media-controls-container"_s);
-    return className;
+    return WTF::AtomStrings::mediaControlsContainerAtom();
 }
 
 Vector<Ref<TextTrack>> MediaControlsHost::sortedTrackListForMenu(TextTrackList& trackList)

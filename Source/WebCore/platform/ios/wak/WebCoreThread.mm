@@ -696,9 +696,6 @@ static void StartWebThread()
     // ThreadGlobalData touches AtomString, which requires Threading initialization.
     WTF::initializeMainThread();
 
-    // Initialize AtomString on the main thread.
-    WebCore::initializeCommonAtomStrings();
-
     // Initialize ThreadGlobalData on the main UI thread so that the WebCore thread
     // can later set it's thread-specific data to point to the same objects.
     WebCore::ThreadGlobalData& unused = WebCore::threadGlobalDataSingleton();

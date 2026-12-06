@@ -62,7 +62,6 @@ static void runInitializationCode(void* = nullptr)
 
     WTF::initializeMainThread();
     JSC::initialize();
-    WebCore::initializeCommonAtomStrings();
 #if PLATFORM(IOS_FAMILY)
     InitWebCoreThreadSystemInterface();
 #endif

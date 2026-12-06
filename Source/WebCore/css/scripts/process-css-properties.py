@@ -3538,11 +3538,12 @@ class ParsingContext:
 # MARK: - Code Generation
 
 class GenerationContext:
-    def __init__(self, properties_and_descriptors, shared_grammar_rules, *, verbose, gperf_executable):
+    def __init__(self, properties_and_descriptors, shared_grammar_rules, *, verbose, gperf_executable, atom_strings_map=None):
         self.properties_and_descriptors = properties_and_descriptors
         self.shared_grammar_rules = shared_grammar_rules
         self.verbose = verbose
         self.gperf_executable = gperf_executable
+        self.atom_strings_map = atom_strings_map or {}
 
     # Shared generation constants.
 
@@ -3830,6 +3831,10 @@ class GenerateCSSPropertyNames:
 
     # MARK: - Helper generator functions for CSSPropertyNames.h
 
+    def _all_property_names_in_atom_strings(self):
+        atom_strings_map = self.generation_context.atom_strings_map
+        return bool(atom_strings_map) and all(property.name in atom_strings_map for property in self.properties_and_descriptors.all_unique)
+
     def _generate_css_property_names_gperf_prelude(self, *, to):
         to.write("%{")
 
@@ -3842,6 +3847,17 @@ class GenerateCSSPropertyNames:
             header="CSSPropertyNames.h"
         )
 
+        use_static_atoms = self._all_property_names_in_atom_strings()
+        system_headers = [
+            "<string.h>",
+            "<wtf/ASCIICType.h>",
+            "<wtf/Hasher.h>",
+            "<wtf/text/AtomString.h>",
+            "<wtf/text/TextStream.h>",
+        ]
+        if use_static_atoms:
+            system_headers.insert(4, "<wtf/text/AtomStrings.h>")
+
         self.generation_context.generate_includes(
             to=to,
             headers=[
@@ -3852,13 +3868,7 @@ class GenerateCSSPropertyNames:
                 "DeprecatedGlobalSettings.h",
                 "Settings.h",
             ],
-            system_headers=[
-                "<string.h>",
-                "<wtf/ASCIICType.h>",
-                "<wtf/Hasher.h>",
-                "<wtf/text/AtomString.h>",
-                "<wtf/text/TextStream.h>",
-            ]
+            system_headers=system_headers
         )
 
         to.write_block("""
@@ -3886,11 +3896,20 @@ class GenerateCSSPropertyNames:
         to.newline()
 
         property_count = len(self.properties_and_descriptors.all_unique)
-        to.write(f"static constexpr std::array<StringImpl::StaticStringImpl, {property_count}> propertyNameData = {{{{")
-        with to.indent():
-            for property in self.properties_and_descriptors.all_unique:
-                to.write(f'StringImpl::StaticStringImpl("{property.name}", StringImpl::StringAtom),')
-        to.write("}};")
+        if use_static_atoms:
+            atom_strings_map = self.generation_context.atom_strings_map
+            to.write('static_assert(WTF::AtomStrings::count <= std::numeric_limits<uint16_t>::max(), "Static atom index should fit into uint16_t.");')
+            to.write(f"static constexpr std::array<uint16_t, {property_count}> propertyNameAtomIndices = {{{{")
+            with to.indent():
+                for property in self.properties_and_descriptors.all_unique:
+                    to.write(f'{atom_strings_map[property.name]},')
+            to.write("}};")
+        else:
+            to.write(f"static constexpr std::array<StringImpl::StaticStringImpl, {property_count}> propertyNameData = {{{{")
+            with to.indent():
+                for property in self.properties_and_descriptors.all_unique:
+                    to.write(f'StringImpl::StaticStringImpl("{property.name}", StringImpl::StringAtom),')
+            to.write("}};")
         to.newline()
 
         to.write("%}")
@@ -3943,6 +3962,58 @@ class GenerateCSSPropertyNames:
         to.write("%%")
 
     def _generate_lookup_functions(self, *, to):
+        if self._all_property_names_in_atom_strings():
+            to.write_block("""
+                CSSPropertyID findCSSProperty(const char* characters, unsigned length)
+                {
+                    auto* value = CSSPropertyNamesHash::in_word_set(characters, length);
+                    return value ? value->id : CSSPropertyID::Invalid;
+                }
+
+                ASCIILiteral nameLiteral(CSSPropertyID id)
+                {
+                    if (std::to_underlying(id) < firstCSSProperty)
+                        return { };
+                    unsigned index = std::to_underlying(id) - firstCSSProperty;
+                    if (index >= numCSSProperties)
+                        return { };
+                    return WTF::AtomStrings::staticAtomLiteral(propertyNameAtomIndices[index]);
+                }
+
+                const AtomString& nameString(CSSPropertyID id)
+                {
+                    if (std::to_underlying(id) < firstCSSProperty)
+                        return nullAtom();
+                    unsigned index = std::to_underlying(id) - firstCSSProperty;
+                    if (index >= numCSSProperties)
+                        return nullAtom();
+                    return WTF::AtomStrings::staticAtom(propertyNameAtomIndices[index]);
+                }
+
+                String nameForIDL(CSSPropertyID id)
+                {
+                    Latin1Character characters[maxCSSPropertyNameLength];
+                    const char* nameForCSS = nameLiteral(id);
+                    if (!nameForCSS)
+                        return emptyString();
+
+                    auto* propertyNamePointer = nameForCSS;
+                    auto* nextCharacter = characters;
+                    while (char character = *propertyNamePointer++) {
+                        if (character == '-') {
+                            char nextCharacter = *propertyNamePointer++;
+                            if (!nextCharacter)
+                                break;
+                            character = (propertyNamePointer - 2 != nameForCSS) ? toASCIIUpper(nextCharacter) : nextCharacter;
+                        }
+                        *nextCharacter++ = character;
+                    }
+                    return std::span<const Latin1Character> { characters, nextCharacter };
+                }
+
+                """)
+            return
+
         to.write_block("""
             CSSPropertyID findCSSProperty(const char* characters, unsigned length)
             {
@@ -12558,6 +12629,7 @@ def main():
     parser.add_argument('--defines')
     parser.add_argument('--defines-file')
     parser.add_argument('--gperf-executable')
+    parser.add_argument('--atom-strings')
     parser.add_argument('-v', '--verbose', action='store_true')
     parser.add_argument('--dump-unused-grammars', action='store_true')
     parser.add_argument('--check-unused-grammars-values', action='store_true')
@@ -12582,7 +12654,12 @@ def main():
                 print(str(property).rjust(40, " ") + "  " + str(property.codegen_properties.parser.grammar_unused.root_term))
                 print("           ".rjust(40, " ") + "  " + str(property.codegen_properties.parser.grammar_unused_reason))
 
-    generation_context = GenerationContext(parsing_context.parsed_properties_and_descriptors, parsing_context.parsed_shared_grammar_rules, verbose=args.verbose, gperf_executable=args.gperf_executable)
+    atom_strings_map = {}
+    if args.atom_strings:
+        with open(args.atom_strings, "r", encoding="utf-8") as atom_strings_file:
+            atom_strings_map = json.load(atom_strings_file)
+
+    generation_context = GenerationContext(parsing_context.parsed_properties_and_descriptors, parsing_context.parsed_shared_grammar_rules, verbose=args.verbose, gperf_executable=args.gperf_executable, atom_strings_map=atom_strings_map)
 
     generators = [
         GenerateCSSPropertyInitialValues,

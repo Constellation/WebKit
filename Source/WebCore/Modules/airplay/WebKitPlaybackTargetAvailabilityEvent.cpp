@@ -28,8 +28,8 @@
 
 #if ENABLE(WIRELESS_PLAYBACK_TARGET_AVAILABILITY_API)
 
-#include <wtf/NeverDestroyed.h>
 #include <wtf/TZoneMallocInlines.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -37,10 +37,7 @@ WTF_MAKE_TZONE_ALLOCATED_IMPL(WebKitPlaybackTargetAvailabilityEvent);
 
 static const AtomString& stringForPlaybackTargetAvailability(bool available)
 {
-    static MainThreadNeverDestroyed<const AtomString> availableString("available"_s);
-    static MainThreadNeverDestroyed<const AtomString> notAvailableString("not-available"_s);
-
-    return available ? availableString : notAvailableString;
+    return available ? WTF::AtomStrings::availableAtom() : WTF::AtomStrings::notAvailableAtom();
 }
 
 WebKitPlaybackTargetAvailabilityEvent::WebKitPlaybackTargetAvailabilityEvent(const AtomString& eventType, bool available)

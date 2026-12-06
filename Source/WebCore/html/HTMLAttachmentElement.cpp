@@ -67,6 +67,7 @@
 #include <wtf/TZoneMallocInlines.h>
 #include <wtf/UUID.h>
 #include <wtf/URLParser.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/MakeString.h>
 #include <wtf/unicode/CharacterNames.h>
 
@@ -92,11 +93,10 @@ constexpr float attachmentIconSize = 72;
 constexpr float attachmentIconSize = 52;
 #endif
 
-#define DEFINE_STATIC_ATOM_STRING(name, literal) \
+#define DEFINE_STATIC_ATOM_STRING(name, atomName) \
     static const AtomString& name() \
     { \
-        static MainThreadNeverDestroyed<const AtomString> atom(literal); \
-        return atom; \
+        return WTF::AtomStrings::atomName##Atom(); \
     }
 
 // FIXME: Remove after rdar://99228361 is fixed.
@@ -189,32 +189,32 @@ void HTMLAttachmentElement::didAddUserAgentShadowRoot(ShadowRoot& root)
         ensureWideLayoutShadowTree(root);
 }
 
-DEFINE_STATIC_ATOM_STRING(attachmentContainerIdentifier, "attachment-container"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentBackgroundIdentifier, "attachment-background"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentPreviewAreaIdentifier, "attachment-preview-area"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentPlaceholderIdentifier, "attachment-placeholder"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentIconIdentifier, "attachment-icon"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentProgressIdentifier, "attachment-progress"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentProgressCSSProperty, "--progress"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentInformationAreaIdentifier, "attachment-information-area"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentInformationBlockIdentifier, "attachment-information-block"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentActionIdentifier, "attachment-action"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentTitleIdentifier, "attachment-title"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentSubtitleIdentifier, "attachment-subtitle"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentSaveAreaIdentifier, "attachment-save-area"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentSaveButtonIdentifier, "attachment-save-button"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentPressedOverlayIdentifier, "attachment-pressed-overlay"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentIconScaleIdentifier, "attachment-icon-scale"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentIconPopIdentifier, "attachment-icon-pop"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentProgressTrackIdentifier, "attachment-progress-track"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentProgressBarIdentifier, "attachment-progress-bar"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentProgressActionIdentifier, "attachment-progress-action"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentProgressActionEntranceIdentifier, "attachment-progress-action-entrance"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentProgressActionPulseIdentifier, "attachment-progress-action-pulse"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentSaveButtonBackgroundIdentifier, "attachment-save-button-background"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentSaveButtonGlyphIdentifier, "attachment-save-button-glyph"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentIconSizeProperty, "--icon-size"_s)
-DEFINE_STATIC_ATOM_STRING(saveAtom, "save"_s)
+DEFINE_STATIC_ATOM_STRING(attachmentContainerIdentifier, attachmentContainer)
+DEFINE_STATIC_ATOM_STRING(attachmentBackgroundIdentifier, attachmentBackground)
+DEFINE_STATIC_ATOM_STRING(attachmentPreviewAreaIdentifier, attachmentPreviewArea)
+DEFINE_STATIC_ATOM_STRING(attachmentPlaceholderIdentifier, attachmentPlaceholder)
+DEFINE_STATIC_ATOM_STRING(attachmentIconIdentifier, attachmentIcon)
+DEFINE_STATIC_ATOM_STRING(attachmentProgressIdentifier, attachmentProgress)
+DEFINE_STATIC_ATOM_STRING(attachmentProgressCSSProperty, attachmentProgressCustomProperty)
+DEFINE_STATIC_ATOM_STRING(attachmentInformationAreaIdentifier, attachmentInformationArea)
+DEFINE_STATIC_ATOM_STRING(attachmentInformationBlockIdentifier, attachmentInformationBlock)
+DEFINE_STATIC_ATOM_STRING(attachmentActionIdentifier, attachmentAction)
+DEFINE_STATIC_ATOM_STRING(attachmentTitleIdentifier, attachmentTitle)
+DEFINE_STATIC_ATOM_STRING(attachmentSubtitleIdentifier, attachmentSubtitle)
+DEFINE_STATIC_ATOM_STRING(attachmentSaveAreaIdentifier, attachmentSaveArea)
+DEFINE_STATIC_ATOM_STRING(attachmentSaveButtonIdentifier, attachmentSaveButton)
+DEFINE_STATIC_ATOM_STRING(attachmentPressedOverlayIdentifier, attachmentPressedOverlay)
+DEFINE_STATIC_ATOM_STRING(attachmentIconScaleIdentifier, attachmentIconScale)
+DEFINE_STATIC_ATOM_STRING(attachmentIconPopIdentifier, attachmentIconPop)
+DEFINE_STATIC_ATOM_STRING(attachmentProgressTrackIdentifier, attachmentProgressTrack)
+DEFINE_STATIC_ATOM_STRING(attachmentProgressBarIdentifier, attachmentProgressBar)
+DEFINE_STATIC_ATOM_STRING(attachmentProgressActionIdentifier, attachmentProgressAction)
+DEFINE_STATIC_ATOM_STRING(attachmentProgressActionEntranceIdentifier, attachmentProgressActionEntrance)
+DEFINE_STATIC_ATOM_STRING(attachmentProgressActionPulseIdentifier, attachmentProgressActionPulse)
+DEFINE_STATIC_ATOM_STRING(attachmentSaveButtonBackgroundIdentifier, attachmentSaveButtonBackground)
+DEFINE_STATIC_ATOM_STRING(attachmentSaveButtonGlyphIdentifier, attachmentSaveButtonGlyph)
+DEFINE_STATIC_ATOM_STRING(attachmentIconSizeProperty, attachmentIconSizeCustomProperty)
+DEFINE_STATIC_ATOM_STRING(saveAtom, save)
 
 String HTMLAttachmentElement::shadowUserAgentStyleSheetText()
 {
@@ -346,9 +346,9 @@ void HTMLAttachmentElement::ensureWideLayoutShadowTree(ShadowRoot& root)
     updateSaveButton(!attributeWithoutSynchronization(saveAttr).isNull());
 }
 
-DEFINE_STATIC_ATOM_STRING(attachmentClassHasSelection, "attachment-has-selection"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentClassSelectionContinuesLeft, "attachment-selection-continues-left"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentClassSelectionContinuesRight, "attachment-selection-continues-right"_s)
+DEFINE_STATIC_ATOM_STRING(attachmentClassHasSelection, attachmentHasSelection)
+DEFINE_STATIC_ATOM_STRING(attachmentClassSelectionContinuesLeft, attachmentSelectionContinuesLeft)
+DEFINE_STATIC_ATOM_STRING(attachmentClassSelectionContinuesRight, attachmentSelectionContinuesRight)
 
 void HTMLAttachmentElement::addSelectionClasses(HighlightState state)
 {
@@ -411,12 +411,12 @@ private:
     WeakPtr<HTMLAttachmentElement, WeakPtrImplWithEventTargetData> m_attachment;
 };
 
-DEFINE_STATIC_ATOM_STRING(attachmentClassIdle, "attachment-idle"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentClassDownloading, "attachment-downloading"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentClassComplete, "attachment-complete"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentClassIndeterminate, "attachment-indeterminate"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentClassWasIndeterminate, "attachment-was-indeterminate"_s)
-DEFINE_STATIC_ATOM_STRING(attachmentClassCanSave, "attachment-can-save"_s)
+DEFINE_STATIC_ATOM_STRING(attachmentClassIdle, attachmentIdle)
+DEFINE_STATIC_ATOM_STRING(attachmentClassDownloading, attachmentDownloading)
+DEFINE_STATIC_ATOM_STRING(attachmentClassComplete, attachmentComplete)
+DEFINE_STATIC_ATOM_STRING(attachmentClassIndeterminate, attachmentIndeterminate)
+DEFINE_STATIC_ATOM_STRING(attachmentClassWasIndeterminate, attachmentWasIndeterminate)
+DEFINE_STATIC_ATOM_STRING(attachmentClassCanSave, attachmentCanSave)
 
 #undef DEFINE_STATIC_ATOM_STRING
 

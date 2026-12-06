@@ -18,6 +18,22 @@ $(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/PlatformHave.h
 $(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/PlatformLegacy.h
 $(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/PlatformOS.h
 $(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/PlatformUse.h
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/AtomStrings.json
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/CSS/CSSProperties.json
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/CSS/CSSPseudoSelectors.json
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/CSS/CSSValueKeywords.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/CSS/SVGCSSValueKeywords.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/CSS/WebKitFontFamilyNames.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/DOMNames/HTMLAttributeNames.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/DOMNames/HTMLTagNames.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/DOMNames/mathattrs.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/DOMNames/mathtags.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/DOMNames/svgattrs.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/DOMNames/svgtags.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/DOMNames/xlinkattrs.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/DOMNames/xmlattrs.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/DOMNames/xmlnsattrs.in
+$(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/EventNames/EventNames.json
 $(BUILT_PRODUCTS_DIR)/usr/local/include/wtf/Scripts/Preferences/UnifiedWebPreferences.yaml
 $(JAVASCRIPTCORE_PRIVATE_HEADERS_DIR)/UpdateContents.py
 $(JAVASCRIPTCORE_PRIVATE_HEADERS_DIR)/builtins_generate_combined_header.py
@@ -1366,9 +1382,7 @@ $(PROJECT_DIR)/css/CSSPaintCallback.idl
 $(PROJECT_DIR)/css/CSSPaintSize.idl
 $(PROJECT_DIR)/css/CSSPositionTryDescriptors.idl
 $(PROJECT_DIR)/css/CSSPositionTryRule.idl
-$(PROJECT_DIR)/css/CSSProperties.json
 $(PROJECT_DIR)/css/CSSPropertyRule.idl
-$(PROJECT_DIR)/css/CSSPseudoSelectors.json
 $(PROJECT_DIR)/css/CSSRule.idl
 $(PROJECT_DIR)/css/CSSRuleList.idl
 $(PROJECT_DIR)/css/CSSScopeRule.idl
@@ -1379,7 +1393,6 @@ $(PROJECT_DIR)/css/CSSStyleRule+Typedom.idl
 $(PROJECT_DIR)/css/CSSStyleRule.idl
 $(PROJECT_DIR)/css/CSSStyleSheet.idl
 $(PROJECT_DIR)/css/CSSSupportsRule.idl
-$(PROJECT_DIR)/css/CSSValueKeywords.in
 $(PROJECT_DIR)/css/CSSViewTransitionRule.idl
 $(PROJECT_DIR)/css/DOMCSSCustomPropertyDescriptor.idl
 $(PROJECT_DIR)/css/DOMCSSNamespace+CSSNumericFactory.idl
@@ -1400,13 +1413,11 @@ $(PROJECT_DIR)/css/LinkStyle.idl
 $(PROJECT_DIR)/css/MediaList.idl
 $(PROJECT_DIR)/css/MediaQueryList.idl
 $(PROJECT_DIR)/css/MediaQueryListEvent.idl
-$(PROJECT_DIR)/css/SVGCSSValueKeywords.in
 $(PROJECT_DIR)/css/SelectorPseudoClassAndCompatibilityElementMap.in
 $(PROJECT_DIR)/css/SelectorPseudoElementMap.in
 $(PROJECT_DIR)/css/StyleMedia.idl
 $(PROJECT_DIR)/css/StyleSheet.idl
 $(PROJECT_DIR)/css/StyleSheetList.idl
-$(PROJECT_DIR)/css/WebKitFontFamilyNames.in
 $(PROJECT_DIR)/css/counterStyles.css
 $(PROJECT_DIR)/css/deprecated-cssom/DeprecatedCSSOMCounter.idl
 $(PROJECT_DIR)/css/deprecated-cssom/DeprecatedCSSOMPrimitiveValue.idl
@@ -1561,7 +1572,6 @@ $(PROJECT_DIR)/dom/EventInterfaces.in
 $(PROJECT_DIR)/dom/EventListener.idl
 $(PROJECT_DIR)/dom/EventListenerOptions.idl
 $(PROJECT_DIR)/dom/EventModifierInit.idl
-$(PROJECT_DIR)/dom/EventNames.json
 $(PROJECT_DIR)/dom/EventTarget.idl
 $(PROJECT_DIR)/dom/EventTargetFactory.in
 $(PROJECT_DIR)/dom/FocusEvent.idl
@@ -1695,7 +1705,6 @@ $(PROJECT_DIR)/html/HTMLAllCollection.idl
 $(PROJECT_DIR)/html/HTMLAnchorElement.idl
 $(PROJECT_DIR)/html/HTMLAreaElement.idl
 $(PROJECT_DIR)/html/HTMLAttachmentElement.idl
-$(PROJECT_DIR)/html/HTMLAttributeNames.in
 $(PROJECT_DIR)/html/HTMLAudioElement.idl
 $(PROJECT_DIR)/html/HTMLBRElement.idl
 $(PROJECT_DIR)/html/HTMLBaseElement.idl
@@ -1769,7 +1778,6 @@ $(PROJECT_DIR)/html/HTMLTableColElement.idl
 $(PROJECT_DIR)/html/HTMLTableElement.idl
 $(PROJECT_DIR)/html/HTMLTableRowElement.idl
 $(PROJECT_DIR)/html/HTMLTableSectionElement.idl
-$(PROJECT_DIR)/html/HTMLTagNames.in
 $(PROJECT_DIR)/html/HTMLTemplateElement.idl
 $(PROJECT_DIR)/html/HTMLTextAreaElement.idl
 $(PROJECT_DIR)/html/HTMLTimeElement.idl
@@ -1965,8 +1973,6 @@ $(PROJECT_DIR)/make-hash-tools.pl
 $(PROJECT_DIR)/mathml/MathMLAnchorElement.idl
 $(PROJECT_DIR)/mathml/MathMLElement.idl
 $(PROJECT_DIR)/mathml/MathMLMathElement.idl
-$(PROJECT_DIR)/mathml/mathattrs.in
-$(PROJECT_DIR)/mathml/mathtags.in
 $(PROJECT_DIR)/page/BarProp.idl
 $(PROJECT_DIR)/page/Crypto.idl
 $(PROJECT_DIR)/page/DOMSelection.idl
@@ -2203,9 +2209,6 @@ $(PROJECT_DIR)/svg/SVGUseElement.idl
 $(PROJECT_DIR)/svg/SVGViewElement.idl
 $(PROJECT_DIR)/svg/SVGViewSpec.idl
 $(PROJECT_DIR)/svg/SVGZoomAndPan.idl
-$(PROJECT_DIR)/svg/svgattrs.in
-$(PROJECT_DIR)/svg/svgtags.in
-$(PROJECT_DIR)/svg/xlinkattrs.in
 $(PROJECT_DIR)/testing/FakeXRAnchorCreationCallback.idl
 $(PROJECT_DIR)/testing/FakeXRAnchorCreationParameters.idl
 $(PROJECT_DIR)/testing/FakeXRBoundsPoint.idl
@@ -2313,5 +2316,3 @@ $(PROJECT_DIR)/xml/XPathExpression.idl
 $(PROJECT_DIR)/xml/XPathNSResolver.idl
 $(PROJECT_DIR)/xml/XPathResult.idl
 $(PROJECT_DIR)/xml/XSLTProcessor.idl
-$(PROJECT_DIR)/xml/xmlattrs.in
-$(PROJECT_DIR)/xml/xmlnsattrs.in

@@ -128,13 +128,11 @@ String nonAutofillCredentialTypeString(NonAutofillCredentialType credentialType)
 
 static inline bool isContactToken(const AtomString& token)
 {
-    static MainThreadNeverDestroyed<const AtomString> home("home"_s);
-    static MainThreadNeverDestroyed<const AtomString> work("work"_s);
-    static MainThreadNeverDestroyed<const AtomString> mobile("mobile"_s);
-    static MainThreadNeverDestroyed<const AtomString> fax("fax"_s);
-    static MainThreadNeverDestroyed<const AtomString> pager("pager"_s);
-
-    return token == home || token == work || token == mobile || token == fax || token == pager;
+    return token == WTF::AtomStrings::homeAtom()
+        || token == WTF::AtomStrings::workAtom()
+        || token == WTF::AtomStrings::mobileAtom()
+        || token == WTF::AtomStrings::faxAtom()
+        || token == WTF::AtomStrings::pagerAtom();
 }
 
 NODELETE static unsigned maxTokensForAutofillFieldCategory(AutofillCategory category)

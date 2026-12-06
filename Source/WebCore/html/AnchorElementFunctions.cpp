@@ -45,23 +45,20 @@
 #include "SpaceSplitString.h"
 
 #include <JavaScriptCore/ConsoleTypes.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
 OptionSet<Relation> relationsForRelAttribute(const AtomString& relValue)
 {
     // Update isSupportedRelToken() if more rel attributes values are supported.
-    static MainThreadNeverDestroyed<const AtomString> noReferrer("noreferrer"_s);
-    static MainThreadNeverDestroyed<const AtomString> noOpener("noopener"_s);
-    static MainThreadNeverDestroyed<const AtomString> opener("opener"_s);
-
     OptionSet<Relation> relations;
     SpaceSplitString values(relValue, SpaceSplitString::ShouldFoldCase::Yes);
-    if (values.contains(noReferrer))
+    if (values.contains(WTF::AtomStrings::noreferrerAtom()))
         relations.add(Relation::NoReferrer);
-    if (values.contains(noOpener))
+    if (values.contains(WTF::AtomStrings::noopenerAtom()))
         relations.add(Relation::NoOpener);
-    if (values.contains(opener))
+    if (values.contains(WTF::AtomStrings::openerAtom()))
         relations.add(Relation::Opener);
     return relations;
 }

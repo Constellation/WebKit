@@ -58,6 +58,7 @@
 #import <wtf/NeverDestroyed.h>
 #import <wtf/SoftLinking.h>
 #import <wtf/TZoneMallocInlines.h>
+#import <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -632,10 +633,9 @@ const Vector<AtomString>& PlaybackSessionModelMediaElement::observedEventNames()
     return names.get();
 }
 
-const AtomString&  PlaybackSessionModelMediaElement::eventNameAll()
+const AtomString& PlaybackSessionModelMediaElement::eventNameAll()
 {
-    static MainThreadNeverDestroyed<const AtomString> eventNameAll("allEvents"_s);
-    return eventNameAll;
+    return WTF::AtomStrings::allEventsAtom();
 }
 
 double PlaybackSessionModelMediaElement::duration() const

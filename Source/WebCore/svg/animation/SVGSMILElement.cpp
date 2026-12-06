@@ -55,6 +55,7 @@
 #include <wtf/StdLibExtras.h>
 #include <wtf/TZoneMallocInlines.h>
 #include <wtf/Vector.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/StringToIntegerConversion.h>
 
 namespace WebCore {
@@ -69,8 +70,7 @@ static SMILEventSender& smilEventSenderSingleton()
 
 static const AtomString& indefiniteAtom()
 {
-    static MainThreadNeverDestroyed<const AtomString> indefiniteValue("indefinite"_s);
-    return indefiniteValue;
+    return WTF::AtomStrings::indefiniteAtom();
 }
 
 class ConditionEventListener final : public EventListener {
@@ -713,21 +713,18 @@ bool SVGSMILElement::isFrozen() const
     
 SVGSMILElement::Restart SVGSMILElement::restart() const
 {    
-    static MainThreadNeverDestroyed<const AtomString> never("never"_s);
-    static MainThreadNeverDestroyed<const AtomString> whenNotActive("whenNotActive"_s);
     const AtomString& value = attributeWithoutSynchronization(SVGNames::restartAttr);
-    if (value == never)
+    if (value == WTF::AtomStrings::neverAtom())
         return RestartNever;
-    if (value == whenNotActive)
+    if (value == WTF::AtomStrings::whenNotActiveAtom())
         return RestartWhenNotActive;
     return RestartAlways;
 }
     
 SVGSMILElement::FillMode SVGSMILElement::fill() const
 {   
-    static MainThreadNeverDestroyed<const AtomString> freeze("freeze"_s);
     const AtomString& value = attributeWithoutSynchronization(SVGNames::fillAttr);
-    return value == freeze ? FillFreeze : FillRemove;
+    return value == WTF::AtomStrings::freezeAtom() ? FillFreeze : FillRemove;
 }
     
 SMILTime SVGSMILElement::dur() const

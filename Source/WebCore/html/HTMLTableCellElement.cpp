@@ -36,6 +36,7 @@
 #include "RenderElementInlines.h"
 #include "RenderTableCell.h"
 #include <wtf/TZoneMallocInlines.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -160,21 +161,16 @@ void HTMLTableCellElement::setRowSpan(unsigned number)
 const AtomString& HTMLTableCellElement::scope() const
 {
     // https://html.spec.whatwg.org/multipage/tables.html#attr-th-scope
-    static MainThreadNeverDestroyed<const AtomString> row("row"_s);
-    static MainThreadNeverDestroyed<const AtomString> col("col"_s);
-    static MainThreadNeverDestroyed<const AtomString> rowgroup("rowgroup"_s);
-    static MainThreadNeverDestroyed<const AtomString> colgroup("colgroup"_s);
-
     const AtomString& value = attributeWithoutSynchronization(HTMLNames::scopeAttr);
 
-    if (equalIgnoringASCIICase(value, row))
-        return row;
-    if (equalIgnoringASCIICase(value, col))
-        return col;
-    if (equalIgnoringASCIICase(value, rowgroup))
-        return rowgroup;
-    if (equalIgnoringASCIICase(value, colgroup))
-        return colgroup;
+    if (equalIgnoringASCIICase(value, WTF::AtomStrings::rowAtom()))
+        return WTF::AtomStrings::rowAtom();
+    if (equalIgnoringASCIICase(value, WTF::AtomStrings::colAtom()))
+        return WTF::AtomStrings::colAtom();
+    if (equalIgnoringASCIICase(value, WTF::AtomStrings::rowgroupAtom()))
+        return WTF::AtomStrings::rowgroupAtom();
+    if (equalIgnoringASCIICase(value, WTF::AtomStrings::colgroupAtom()))
+        return WTF::AtomStrings::colgroupAtom();
     return emptyAtom();
 }
 

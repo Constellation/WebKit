@@ -25,8 +25,7 @@
 
 #pragma once
 
-#include <wtf/NeverDestroyed.h>
-#include <wtf/text/AtomString.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -37,7 +36,7 @@ namespace WebCore {
     macro(applicationXMLContentType, "application/xml") \
     macro(applicationOctetStream, "application/octet-stream") \
     macro(auto, "auto") \
-    macro(captions, "captions")                             \
+    macro(captions, "captions") \
     macro(closerequest, "closerequest") \
     macro(commentary, "commentary") \
     macro(cssContentType, "text/css") \
@@ -68,15 +67,11 @@ namespace WebCore {
     macro(xml, "xml") \
     macro(xmlns, "xmlns")
 
-
 #define DECLARE_COMMON_ATOM(atomName, atomValue) \
-    extern MainThreadLazyNeverDestroyed<const AtomString> atomName ## AtomData; \
-    inline const AtomString& atomName ## Atom() { return atomName ## AtomData.get(); }
+    inline const AtomString& atomName##Atom() { return WTF::AtomStrings::atomName##Atom(); }
 
 WEBCORE_COMMON_ATOM_STRINGS_FOR_EACH_KEYWORD(DECLARE_COMMON_ATOM)
 
 #undef DECLARE_COMMON_ATOM
-
-WEBCORE_EXPORT void initializeCommonAtomStrings();
 
 } // namespace WebCore

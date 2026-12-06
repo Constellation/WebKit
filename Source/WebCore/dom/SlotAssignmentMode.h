@@ -27,6 +27,7 @@
 
 #include <wtf/text/ASCIILiteral.h>
 #include <wtf/text/AtomString.h>
+#include <wtf/text/AtomStrings.h>
 #include <wtf/text/StringView.h>
 
 namespace WebCore {
@@ -48,13 +49,11 @@ inline SlotAssignmentMode parseSlotAssignmentMode(StringView value)
 
 inline const AtomString& serializeSlotAssignmentMode(SlotAssignmentMode mode)
 {
-    static MainThreadNeverDestroyed<const AtomString> named(slotAssignmentModeNamedLiteral);
-    static MainThreadNeverDestroyed<const AtomString> manual(slotAssignmentModeManualLiteral);
     switch (mode) {
     case SlotAssignmentMode::Manual:
-        return manual;
+        return WTF::AtomStrings::manualAtom();
     case SlotAssignmentMode::Named:
-        return named;
+        return WTF::AtomStrings::namedAtom();
     }
     RELEASE_ASSERT_NOT_REACHED();
 }

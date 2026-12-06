@@ -73,6 +73,7 @@ class MachSendRight;
 }
 
 namespace JSC {
+class Identifier;
 class JSValue;
 }
 
@@ -1205,7 +1206,7 @@ private:
 
     void updatePageScaleFactorJSProperty();
     void updateUsesLTRUserInterfaceLayoutDirectionJSProperty();
-    void setControllerJSProperty(ASCIILiteral, JSC::JSValue);
+    void setControllerJSProperty(const JSC::Identifier&, JSC::JSValue);
 
     void addBehaviorRestrictionsOnEndIfNecessary();
     void handleSeekToPlaybackPosition(double);

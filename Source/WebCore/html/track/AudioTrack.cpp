@@ -49,20 +49,17 @@ WTF_MAKE_TZONE_ALLOCATED_IMPL(AudioTrack);
 
 const AtomString& AudioTrack::descriptionKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> description("description"_s);
-    return description;
+    return WTF::AtomStrings::descriptionAtom();
 }
 
 const AtomString& AudioTrack::mainDescKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> mainDesc("main-desc"_s);
-    return mainDesc;
+    return WTF::AtomStrings::mainDescAtom();
 }
 
 const AtomString& AudioTrack::translationKeyword()
 {
-    static MainThreadNeverDestroyed<const AtomString> translation("translation"_s);
-    return translation;
+    return WTF::AtomStrings::translationAtom();
 }
 
 AudioTrack::AudioTrack(ScriptExecutionContext* context, AudioTrackPrivate& trackPrivate)

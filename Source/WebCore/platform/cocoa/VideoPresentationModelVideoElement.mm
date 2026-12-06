@@ -49,6 +49,7 @@
 #import <wtf/LoggerHelper.h>
 #import <wtf/NeverDestroyed.h>
 #import <wtf/SoftLinking.h>
+#import <wtf/text/AtomStrings.h>
 
 #if PLATFORM(IOS)
 #include "EventTarget.h"
@@ -358,8 +359,7 @@ std::span<const AtomString> VideoPresentationModelVideoElement::documentObserved
 
 const AtomString& VideoPresentationModelVideoElement::eventNameAll()
 {
-    static MainThreadNeverDestroyed<const AtomString> sEventNameAll = "allEvents"_s;
-    return sEventNameAll;
+    return WTF::AtomStrings::allEventsAtom();
 }
 
 void VideoPresentationModelVideoElement::fullscreenModeChanged(HTMLMediaElementEnums::VideoFullscreenMode videoFullscreenMode, ShouldNotifyMediaElement shouldNotifyMediaElement)

@@ -39,6 +39,7 @@
 #include "HTMLNames.h"
 #include <wtf/NeverDestroyed.h>
 #include <wtf/TZoneMallocInlines.h>
+#include <wtf/text/AtomStrings.h>
 
 namespace WebCore {
 
@@ -63,8 +64,7 @@ Ref<HTMLOutputElement> HTMLOutputElement::create(Document& document)
 
 const AtomString& HTMLOutputElement::formControlType() const
 {
-    static MainThreadNeverDestroyed<const AtomString> output("output"_s);
-    return output;
+    return WTF::AtomStrings::outputAtom();
 }
 
 bool HTMLOutputElement::supportsFocus() const

@@ -92,7 +92,7 @@
             "filename": r"Source/WebCore/css/",
         },
         "CSSJSON": {
-            "filename": r"Source/WebCore/css/CSSProperties.json",
+            "filename": r"Source/WTF/Scripts/CSS/CSSProperties.json",
         },
         "DOM": {
             "filename": r"Source/WebCore/dom/",

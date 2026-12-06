@@ -226,7 +226,6 @@ void ModelProcess::initializeModelProcess(ModelProcessCreationParameters&& param
 #endif
 
     WTF::Thread::setCurrentThreadIsUserInitiated();
-    WebCore::initializeCommonAtomStrings();
 
     auto& memoryPressureHandler = MemoryPressureHandler::singleton();
     memoryPressureHandler.setLowMemoryHandler([this] (Critical critical, Synchronous synchronous) {

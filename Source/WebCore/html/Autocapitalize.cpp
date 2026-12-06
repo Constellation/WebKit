@@ -59,18 +59,12 @@ const AtomString& stringForAutocapitalizeType(AutocapitalizeType type)
         return nullAtom();
     case AutocapitalizeType::None:
         return noneAtom();
-    case AutocapitalizeType::Sentences: {
-        static MainThreadNeverDestroyed<const AtomString> valueSentences("sentences"_s);
-        return valueSentences;
-    }
-    case AutocapitalizeType::Words: {
-        static MainThreadNeverDestroyed<const AtomString> valueWords("words"_s);
-        return valueWords;
-    }
-    case AutocapitalizeType::AllCharacters: {
-        static MainThreadNeverDestroyed<const AtomString> valueAllCharacters("characters"_s);
-        return valueAllCharacters;
-    }
+    case AutocapitalizeType::Sentences:
+        return WTF::AtomStrings::sentencesAtom();
+    case AutocapitalizeType::Words:
+        return WTF::AtomStrings::wordsAtom();
+    case AutocapitalizeType::AllCharacters:
+        return WTF::AtomStrings::charactersAtom();
     }
 
     ASSERT_NOT_REACHED();

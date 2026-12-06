@@ -28,6 +28,7 @@
 #include "JSExecState.h"
 #include "RejectedPromiseTracker.h"
 #include "ScriptExecutionContext.h"
+#include "ThreadGlobalData.h"
 #include "WorkerGlobalScope.h"
 #include <JavaScriptCore/JSGlobalObject.h>
 #include <JavaScriptCore/MicrotaskQueueInlines.h>
